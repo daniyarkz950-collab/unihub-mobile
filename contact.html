@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Байланыс және AI Көмекші — UniHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6584;
+            --success: #10B981;
+            --bg-light: #F8F9FE;
+            --text-light: #1E1B4B;
+            --card-light: rgba(255, 255, 255, 0.92);
+            --border-light: rgba(108, 99, 255, 0.16);
+            --input-light: rgba(0, 0, 0, 0.03);
+
+            --bg-dark: #070711;
+            --text-dark: #F4F6FF;
+            --card-dark: linear-gradient(155deg, rgba(22, 20, 48, 0.88) 0%, rgba(12, 11, 28, 0.92) 100%);
+            --border-dark: rgba(139, 133, 255, 0.18);
+            --input-dark: rgba(255, 255, 255, 0.05);
+        }
+
+        body.dark-mode {
+            --bg: var(--bg-dark);
+            --text: var(--text-dark);
+            --card-bg: var(--card-dark);
+            --border-color: var(--border-dark);
+            --input-bg: var(--input-dark);
+        }
+
+        body:not(.dark-mode) {
+            --bg: var(--bg-light);
+            --text: var(--text-light);
+            --card-bg: var(--card-light);
+            --border-color: var(--border-light);
+            --input-bg: var(--input-light);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        body.dark-mode {
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(108, 99, 255, 0.14), transparent 36%),
+                radial-gradient(circle at 88% 18%, rgba(255, 101, 132, 0.09), transparent 34%);
+        }
+
+        .site-header {
+            position: sticky; top: 0; z-index: 1000;
+            background: var(--card-bg); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color); padding: 14px 24px;
+        }
+        body.dark-mode .site-header {
+            background: rgba(10, 9, 22, 0.78);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .site-nav {
+            max-width: 1400px; margin: 0 auto; display: flex;
+            align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+        }
+        .logo {
+            display: flex; align-items: center; gap: 12px; font-size: 23px; font-weight: 800;
+            color: var(--text); text-decoration: none;
+        }
+        .logo-icon {
+            width: 40px; height: 40px; background: linear-gradient(135deg, #6C63FF, #FF6584);
+            color: white; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            font-weight: 800;
+        }
+        .nav-menu { display: flex; gap: 20px; list-style: none; flex-wrap: wrap; }
+        .nav-menu a {
+            text-decoration: none; color: var(--text); opacity: 0.76; font-weight: 600; font-size: 14px;
+            display: inline-flex; align-items: center; gap: 6px; transition: 0.2s;
+        }
+        .nav-menu a:hover, .nav-menu a.active { opacity: 1; color: #8E87FF; }
+        body:not(.dark-mode) .nav-menu a:hover, body:not(.dark-mode) .nav-menu a.active { color: var(--primary); }
+
+        .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .btn {
+            padding: 10px 18px; border-radius: 12px; font-weight: 700; font-size: 14px; border: none;
+            cursor: pointer; transition: all 0.25s ease; display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #6C63FF, #4E3CE8); color: white;
+            box-shadow: 0 6px 20px rgba(108, 99, 255, 0.35);
+        }
+        .btn-primary:hover { transform: translateY(-2px); }
+        .btn-secondary {
+            background: var(--input-bg); color: var(--text); border: 1px solid var(--border-color);
+        }
+        .btn-secondary:hover { border-color: #8E87FF; color: #8E87FF; }
+
+        .lang-btn-group { display: flex; gap: 5px; }
+        .lang-btn {
+            background: transparent; border: 1px solid var(--border-color); color: var(--text);
+            padding: 6px 10px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;
+        }
+        .lang-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .main-container { max-width: 1400px; margin: 28px auto; padding: 0 20px; }
+        .card {
+            background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 24px;
+            padding: 25px; backdrop-filter: blur(22px); margin-bottom: 24px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.06);
+        }
+        body.dark-mode .card {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        }
+
+        .top-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .info-list { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+        .info-item {
+            display: flex; align-items: flex-start; gap: 12px; padding: 14px;
+            border-radius: 16px; background: var(--input-bg); border: 1px solid var(--border-color);
+        }
+        .info-item i { color: #8E87FF; font-size: 18px; margin-top: 2px; }
+        body:not(.dark-mode) .info-item i { color: var(--primary); }
+
+        .form-group { margin-bottom: 14px; }
+        label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
+        input, textarea {
+            width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border-color);
+            background: var(--input-bg); color: var(--text); font-size: 14px; outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        body.dark-mode input, body.dark-mode textarea {
+            background: rgba(8, 7, 18, 0.65);
+        }
+        input:focus, textarea:focus {
+            border-color: #8E87FF;
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.16);
+        }
+        textarea { min-height: 110px; resize: vertical; }
+
+        .form-error {
+            color: #EF4444; font-size: 12.5px; font-weight: 600; margin-bottom: 12px; display: none;
+        }
+        .form-success {
+            color: var(--success); font-size: 13px; font-weight: 700; margin-top: 10px; display: none;
+        }
+
+        .ai-bot-card { margin-top: 24px; }
+        .ai-header {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 12px; margin-bottom: 14px;
+        }
+        .ai-title-wrap { display: flex; align-items: center; gap: 12px; }
+        .ai-avatar {
+            width: 46px; height: 46px; border-radius: 14px;
+            background: linear-gradient(135deg, #6C63FF, #FF6584);
+            color: white; display: flex; align-items: center; justify-content: center; font-size: 20px;
+            box-shadow: 0 8px 22px rgba(108, 99, 255, 0.35);
+        }
+        .ai-friend-pill {
+            font-size: 11.5px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+            background: rgba(16, 185, 129, 0.14); color: #34D399;
+            border: 1px solid rgba(52, 211, 153, 0.3);
+        }
+        body:not(.dark-mode) .ai-friend-pill { color: #059669; }
+
+        .quick-prompts {
+            display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+        }
+        .quick-chip {
+            background: var(--input-bg); border: 1px solid var(--border-color);
+            color: var(--text); padding: 7px 12px; border-radius: 999px;
+            font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
+        }
+        .quick-chip:hover {
+            border-color: #8E87FF; color: #8E87FF; transform: translateY(-1px);
+        }
+
+        .chat-box {
+            height: 330px; overflow-y: auto; padding: 16px; border-radius: 18px;
+            background: var(--input-bg); border: 1px solid var(--border-color);
+            display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px;
+        }
+        body.dark-mode .chat-box {
+            background: rgba(8, 7, 18, 0.55);
+        }
+        .msg {
+            max-width: 82%; padding: 12px 16px; border-radius: 16px;
+            font-size: 13.8px; line-height: 1.55; white-space: pre-line;
+        }
+        .msg-bot {
+            align-self: flex-start; background: rgba(108, 99, 255, 0.14);
+            border: 1px solid rgba(108, 99, 255, 0.26); color: var(--text);
+        }
+        .msg-user {
+            align-self: flex-end; background: linear-gradient(135deg, #6C63FF, #4E3CE8); color: white;
+            box-shadow: 0 6px 18px rgba(108, 99, 255, 0.28);
+        }
+
+        .chat-input-row { display: flex; gap: 10px; }
+
+        .admin-msg-item {
+            padding: 16px; border-radius: 16px; background: var(--input-bg);
+            border: 1px solid var(--border-color); margin-bottom: 14px;
+        }
+        .admin-reply-box {
+            margin-top: 10px; padding: 11px 14px; border-radius: 12px;
+            background: rgba(16, 185, 129, 0.12); border-left: 3px solid var(--success);
+            font-size: 13.5px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        }
+        .emoji-toolbar {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px;
+        }
+        .emoji-btn {
+            background: var(--input-bg); border: 1px solid var(--border-color);
+            border-radius: 9px; padding: 5px 9px; font-size: 15px; line-height: 1;
+            cursor: pointer; transition: transform 0.15s ease, border-color 0.2s ease;
+        }
+        .emoji-btn:hover {
+            transform: translateY(-2px); border-color: #8E87FF;
+        }
+        .mini-action-btn {
+            background: var(--input-bg); border: 1px solid var(--border-color);
+            color: var(--text); border-radius: 8px; padding: 5px 10px; font-size: 11.5px;
+            font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+        }
+        .mini-action-btn:hover {
+            border-color: #8E87FF; color: #8E87FF;
+        }
+
+        @media (max-width: 900px) {
+            .top-grid { grid-template-columns: 1fr; }
+            .msg { max-width: 92%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="site-nav">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">U</div>
+                <span>UniHub</span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html" data-i18n="navHome"><i class="fa-solid fa-house"></i> Басты Басқару</a></li>
+                <li><a href="materials.html" data-i18n="navMaterials"><i class="fa-solid fa-book"></i> Материалдар</a></li>
+                <li><a href="food.html" data-i18n="navFood"><i class="fa-solid fa-utensils"></i> Тамақтану</a></li>
+                <li><a href="events.html" data-i18n="navEvents"><i class="fa-solid fa-calendar"></i> Іс-шаралар</a></li>
+                <li><a href="contact.html" class="active" data-i18n="contact"><i class="fa-solid fa-envelope"></i> Байланыс</a></li>
+            </ul>
+
+            <div class="header-actions">
+                <div class="lang-btn-group">
+                    <button onclick="setLanguage('kk')" id="langKK" class="lang-btn active" type="button">QAZ</button>
+                    <button onclick="setLanguage('ru')" id="langRU" class="lang-btn" type="button">RUS</button>
+                    <button onclick="setLanguage('en')" id="langEN" class="lang-btn" type="button">ENG</button>
+                </div>
+                <button id="themeToggle" class="btn btn-secondary" style="padding: 8px 14px;" type="button">
+                    <i id="themeIcon" class="fa-solid fa-moon"></i>
+                    <span id="themeLabel" data-i18n="themeNight">Түн</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <div class="top-grid">
+            <section class="card">
+                <h1 id="pageHeading" style="font-size: 24px; font-weight: 800; margin-bottom: 6px;" data-i18n="contactTitle">Байланыс Деректері</h1>
+                <p style="font-size: 13.5px; opacity: 0.78;" data-i18n="contactSub">Университет қолдау орталығымен хабарласыңыз</p>
+
+                <div class="info-list">
+                    <div class="info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <strong data-i18n="addrLabel">Мекенжай</strong>
+                            <p style="font-size: 13px; opacity: 0.8; margin-top: 3px;" data-i18n="addrValue">Алматы қ., Студенттік даңғылы, 104, B-блок</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <strong data-i18n="emailLabel">Электронды пошта</strong>
+                            <p style="font-size: 13px; opacity: 0.8; margin-top: 3px;">support@unihub.edu.kz</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-clock"></i>
+                        <div>
+                            <strong data-i18n="hoursLabel">Жұмыс уақыты</strong>
+                            <p style="font-size: 13px; opacity: 0.8; margin-top: 3px;" data-i18n="hoursValue">Дүйсенбі–Жұма, 08:30 – 19:00</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2 style="font-size: 22px; font-weight: 800; margin-bottom: 6px;" data-i18n="formTitle">Әкімшіге Сұрақ Жіберу</h2>
+                <p style="font-size: 13.5px; opacity: 0.78; margin-bottom: 16px;" data-i18n="formSub">Сұрағыңызды жазыңыз — әкімші панелінде көрініп, жауап беріледі</p>
+
+                <form id="contactForm" onsubmit="handleContactSubmit(event)" novalidate>
+                    <div class="form-group">
+                        <label for="senderName" data-i18n="lblName">Аты-жөніңіз</label>
+                        <input type="text" id="senderName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="senderEmail" data-i18n="lblEmail">Email</label>
+                        <input type="email" id="senderEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="senderMessage" data-i18n="lblMsg">Хабарлама / Сұрақ</label>
+                        <textarea id="senderMessage" required></textarea>
+                    </div>
+
+                    <div id="contactError" class="form-error"></div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span data-i18n="btnSend">Жіберу</span>
+                    </button>
+                    <div id="contactSuccess" class="form-success" data-i18n="msgSent">Хабарламаңыз сәтті жіберілді!</div>
+                </form>
+            </section>
+        </div>
+
+        <section class="card ai-bot-card">
+            <div class="ai-header">
+                <div class="ai-title-wrap">
+                    <div class="ai-avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div>
+                        <h2 style="font-size: 20px; font-weight: 800;" data-i18n="aiTitle">UniHub AI Дос-Кеңесші</h2>
+                        <p style="font-size: 13px; opacity: 0.78;" data-i18n="aiSub">Кез келген сұрақ қой — оқу, код, кеңес, мотивация немесе сайт бойынша бірге талдайық</p>
+                    </div>
+                </div>
+                <span class="ai-friend-pill" data-i18n="aiBadge"><i class="fa-solid fa-heart"></i> Дос әрі кеңесші</span>
+            </div>
+
+            <div class="quick-prompts" id="quickPromptsContainer"></div>
+
+            <div id="chatBox" class="chat-box"></div>
+
+            <form class="chat-input-row" onsubmit="handleChatSend(event)">
+                <input type="text" id="chatInput" autocomplete="off">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span data-i18n="btnSend">Жіберу</span>
+                </button>
+            </form>
+        </section>
+
+        <section id="adminMessagesSection" class="card" style="display: none;">
+            <h2 style="font-size: 20px; font-weight: 800; color: #EF4444; margin-bottom: 14px;" data-i18n="adminInboxTitle">
+                Әкімшіге Түскен Хабарламалар
+            </h2>
+            <div id="adminMessagesList"></div>
+        </section>
+    </main>
+
+    <script>
+        const i18n = {
+            kk: {
+                pageTitle: "Байланыс және AI Көмекші — UniHub",
+                navHome: "Басты Басқару", navMaterials: "Материалдар", navFood: "Тамақтану", navEvents: "Іс-шаралар", contact: "Байланыс",
+                themeNight: "Түн", themeDay: "Күн",
+                contactTitle: "Байланыс Деректері", contactSub: "Университет қолдау орталығымен хабарласыңыз",
+                addrLabel: "Мекенжай", addrValue: "Алматы қ., Студенттік даңғылы, 104, B-блок",
+                emailLabel: "Электронды пошта", hoursLabel: "Жұмыс уақыты", hoursValue: "Дүйсенбі–Жұма, 08:30 – 19:00",
+                formTitle: "Әкімшіге Сұрақ Жіберу", formSub: "Сұрағыңызды жазыңыз — әкімші панелінде көрініп, жауап беріледі",
+                lblName: "Аты-жөніңіз", lblEmail: "Email", lblMsg: "Хабарлама / Сұрақ", btnSend: "Жіберу",
+                msgSent: "Хабарламаңыз сәтті жіберілді!",
+                errFill: "Барлық өрісті толтырыңыз.",
+                errEmail: "Email форматын дұрыс енгізіңіз (мысалы: student@unihub.kz).",
+                aiTitle: "UniHub AI Дос-Кеңесші",
+                aiSub: "Кез келген сұрақ қой — оқу, код, кеңес, мотивация немесе сайт бойынша бірге талдайық",
+                aiBadge: "Дос әрі кеңесші",
+                chatPlaceholder: "Кез келген сұрағыңды жаз... (мысалы: мотивация бер, JS түсіндір, GPA қалай есептеледі?)",
+                aiWelcome: "Сәлем, дос! 👋 Мен — UniHub AI кеңесшіңмін. Оқу, бағдарламалау, жоба идеялары, GPA/кесте, тамақтану немесе өмірлік кеңес болсын — қысылмай кез келген сұрағыңды қоя бер, бірге шешімін табайық!",
+                adminInboxTitle: "Әкімшіге Түскен Хабарламалар",
+                adminReplyPlaceholder: "Хат жазыңыз, смайлик қосыңыз...", adminReplyBtn: "Жауап беру", adminRepliedLabel: "Әкімші жауабы:",
+                emojiLabel: "Смайликтер:", copyBtn: "Көшіру", copiedBtn: "Көшірілді!",
+                quickReplies: [
+                    "Сәлем! Сұрағыңыз қаралды, көмектесеміз 😊",
+                    "Қабылданды, жақын арада толық жауап береміз! 👍",
+                    "Рақмет, сәттілік тілейміз! 🎉"
+                ],
+                chips: [
+                    "Қандай көмек бере аласың?",
+                    "Көңіл күйді көтеретін кеңес айт",
+                    "Оқу мен демалысты қалай теңестірем?",
+                    "GPA мен бағалар қалай есептеледі?",
+                    "IT жобаға мықты идея бер"
+                ]
+            },
+            ru: {
+                pageTitle: "Контакты и AI Помощник — UniHub",
+                navHome: "Управление", navMaterials: "Материалы", navFood: "Питание", navEvents: "События", contact: "Контакты",
+                themeNight: "Ночь", themeDay: "День",
+                contactTitle: "Контактные Данные", contactSub: "Свяжитесь со службой поддержки университета",
+                addrLabel: "Адрес", addrValue: "г. Алматы, Студенческий пр., 104, блок B",
+                emailLabel: "Электронная почта", hoursLabel: "Время работы", hoursValue: "Понедельник–Пятница, 08:30 – 19:00",
+                formTitle: "Отправить Вопрос Администратору", formSub: "Напишите ваш вопрос — он появится в панели администратора",
+                lblName: "Ваше ФИО", lblEmail: "Email", lblMsg: "Сообщение / Вопрос", btnSend: "Отправить",
+                msgSent: "Ваше сообщение успешно отправлено!",
+                errFill: "Пожалуйста, заполните все поля.",
+                errEmail: "Введите корректный Email (например: student@unihub.kz).",
+                aiTitle: "UniHub AI Друг и Советчик",
+                aiSub: "Задавай любой вопрос — учеба, код, советы, мотивация или навигация по сайту",
+                aiBadge: "Друг и советчик",
+                chatPlaceholder: "Напиши любой вопрос... (например: дай совет, объясни код, как считается GPA?)",
+                aiWelcome: "Привет, друг! 👋 Я — твой AI-помощник и советчик в UniHub. Учеба, программирование, идеи для проектов, GPA, расписание или просто жизненный совет — спрашивай смело, разберемся вместе!",
+                adminInboxTitle: "Входящие Сообщения Администратору",
+                adminReplyPlaceholder: "Напишите письмо, добавьте смайлики...", adminReplyBtn: "Ответить", adminRepliedLabel: "Ответ администратора:",
+                emojiLabel: "Смайлики:", copyBtn: "Копировать", copiedBtn: "Скопировано!",
+                quickReplies: [
+                    "Привет! Обращение принято, поможем 😊",
+                    "Принято в работу, скоро ответим подробнее! 👍",
+                    "Спасибо за обращение, удачи! 🎉"
+                ],
+                chips: [
+                    "Чем ты можешь помочь?",
+                    "Дай крутой совет для настроения",
+                    "Как совмещать учебу и отдых?",
+                    "Как считается GPA?",
+                    "Предложи идею для IT-проекта"
+                ]
+            },
+            en: {
+                pageTitle: "Contact & AI Assistant — UniHub",
+                navHome: "Dashboard", navMaterials: "Materials", navFood: "Food", navEvents: "Events", contact: "Contact",
+                themeNight: "Dark", themeDay: "Light",
+                contactTitle: "Contact Information", contactSub: "Get in touch with the university support team",
+                addrLabel: "Address", addrValue: "Almaty, Students Ave. 104, Block B",
+                emailLabel: "Email", hoursLabel: "Working Hours", hoursValue: "Monday–Friday, 08:30 – 19:00",
+                formTitle: "Send a Question to Admin", formSub: "Write your message — it will appear in the admin view",
+                lblName: "Full Name", lblEmail: "Email", lblMsg: "Message / Question", btnSend: "Send",
+                msgSent: "Your message has been sent!",
+                errFill: "Please fill in all fields.",
+                errEmail: "Please enter a valid Email (e.g. student@unihub.kz).",
+                aiTitle: "UniHub AI Friend & Advisor",
+                aiSub: "Ask anything — study tips, coding, life advice, motivation, or site features",
+                aiBadge: "Friend & advisor",
+                chatPlaceholder: "Ask anything... (e.g. give me advice, explain JS, how is GPA calculated?)",
+                aiWelcome: "Hey friend! 👋 I'm your UniHub AI buddy and advisor. Whether it's study prep, coding, project ideas, GPA/schedule, campus food/events, or everyday advice — ask me anything and let's figure it out together!",
+                adminInboxTitle: "Messages Sent to Admin",
+                adminReplyPlaceholder: "Write a message, add emojis...", adminReplyBtn: "Reply", adminRepliedLabel: "Admin reply:",
+                emojiLabel: "Emojis:", copyBtn: "Copy", copiedBtn: "Copied!",
+                quickReplies: [
+                    "Hi! We received your note and will help 😊",
+                    "Noted, we'll follow up shortly! 👍",
+                    "Thanks for reaching out, best of luck! 🎉"
+                ],
+                chips: [
+                    "How can you help me?",
+                    "Give me a good life/mood tip",
+                    "How do I balance study and rest?",
+                    "How is GPA calculated?",
+                    "Give me a strong IT project idea"
+                ]
+            }
+        };
+
+        const ADMIN_EMOJIS = ["😊", "👍", "🎉", "❤️", "💡", "🙏", "🚀", "✨", "✅", "🤝"];
+
+        let lang = localStorage.getItem("language") || "kk";
+        if (!i18n[lang]) lang = "kk";
+
+        function escapeHTML(str = "") {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function setLanguage(nextLang) {
+            lang = i18n[nextLang] ? nextLang : "kk";
+            localStorage.setItem("language", lang);
+            const t = i18n[lang];
+            document.getElementById("pageTitle").textContent = t.pageTitle;
+
+            document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+            document.getElementById(`lang${lang.toUpperCase()}`)?.classList.add("active");
+
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (t[key]) el.textContent = t[key];
+            });
+
+            const input = document.getElementById("chatInput");
+            if (input) input.placeholder = t.chatPlaceholder;
+
+            syncThemeButton();
+            renderQuickChips();
+            renderAdminInbox();
+        }
+
+        function syncThemeButton() {
+            const isDark = document.body.classList.contains("dark-mode");
+            const t = i18n[lang];
+            const icon = document.getElementById("themeIcon");
+            const label = document.getElementById("themeLabel");
+            if (icon) icon.className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+            if (label) label.textContent = isDark ? t.themeDay : t.themeNight;
+        }
+
+        function renderQuickChips() {
+            const container = document.getElementById("quickPromptsContainer");
+            if (!container) return;
+            const chips = i18n[lang].chips || [];
+            container.innerHTML = chips.map(text =>
+                `<button type="button" class="quick-chip" onclick="sendPromptText(${JSON.stringify(text)})">${escapeHTML(text)}</button>`
+            ).join("");
+        }
+
+        function appendMessage(text, sender = "bot") {
+            const box = document.getElementById("chatBox");
+            if (!box) return;
+            const div = document.createElement("div");
+            div.className = `msg ${sender === "user" ? "msg-user" : "msg-bot"}`;
+            div.textContent = text;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function buildFriendlyAdvisorReply(rawText, currentLang) {
+            const q = rawText.toLowerCase().trim();
+
+            if (currentLang === "ru") {
+                if (/привет|здравствуй|хай|салам|добрый/.test(q)) {
+                    return "Привет! Рад тебя видеть 😊 Как проходит твой день? Расскажи, с чем помочь: с учебой, кодом, идеями или просто поболтать и найти решение?";
+                }
+                if (/как дела|настроен|устал|груст|мотивац|совет/.test(q)) {
+                    return "Понимаю тебя! Когда накапливается усталость, лучший ход — сделать паузу на 10–15 минут, выпить воды, сменить картинку перед глазами и разбить задачу на один маленький шаг. Не обязательно сделать всё за час — главное начать с малого. Какая у тебя сейчас главная цель на сегодня?";
+                }
+                if (/помочь|умеешь|возможност|друг/.test(q)) {
+                    return "Я здесь как твой дружелюбный советчик и помощник! Могу:\n• Объяснить сложные темы простыми словами (программирование, сети, БД, логика)\n• Помочь с идеями для проектов, планом учебы и подготовкой\n• Подсказать по разделам UniHub (материалы, еда, события, расписание и GPA)\n• Просто поддержать и разложить мысли по полочкам. С чего начнем?";
+                }
+                if (/материал|лекц|лаб/.test(q)) {
+                    return "Все лекции и лабораторные хранятся в разделе «Материалдар» — там удобно искать по названию, категории и курсу, а также читать полные тексты в модальном окне. Хочешь, подскажу, как быстрее разобраться в какой-то теме?";
+                }
+                if (/ед|пита|столов|кофе|2gis/.test(q)) {
+                    return "В разделе «Тамақтану» собраны места с адресами, ценами, описанием и ссылками на 2GIS. Если напишешь, что любишь (сытный обед, кофе или быстрый перекус), подберу вариант!";
+                }
+                if (/событ|мероприят|ивент|fest/.test(q)) {
+                    return "В разделе «Іс-шаралар» можно посмотреть даты, время, описание, записаться на участие и отметить интерес. Не пропускай университетские активности — там часто появляются крутые знакомства и опыт!";
+                }
+                if (/gpa|оценк|журнал|расписан/.test(q)) {
+                    return "На главной странице можно смотреть расписание, оценки и средний балл (GPA). Если хочешь, можем вместе посчитать, какие баллы нужны по модулям и экзамену для нужного результата.";
+                }
+                if (/код|js|javascript|html|css|python|sql|баг|ошибк/.test(q)) {
+                    return "С удовольствием разберем код! Скинь фрагмент или опиши, что должно происходить и что идет не так — найдем причину, поправим и разберем, почему так работает.";
+                }
+                return `Интересный вопрос: «${rawText}»! Если смотреть на это по шагам, лучше всего сначала определить главную цель, затем выбрать самый простой первый шаг и не бояться корректировать план по ходу. Расскажи поподробнее, что именно ты хочешь получить в итоге — дам более точный совет!`;
+            }
+
+            if (currentLang === "en") {
+                if (/hi|hello|hey|morning|evening|yo/.test(q)) {
+                    return "Hey friend! Great to see you 😊 How's your day going? Tell me what's on your mind — studying, coding, project ideas, or just thinking things through together?";
+                }
+                if (/mood|tired|stress|motivat|advice|tip/.test(q)) {
+                    return "I've got your back! When things feel heavy, step away for 10 minutes, grab some water, and pick just ONE small win you can finish today. Momentum beats perfection every time. What's the one thing you want to move forward right now?";
+                }
+                if (/help|can you do|friend|advisor/.test(q)) {
+                    return "Think of me as your friendly study buddy and advisor! I can:\n• Break down tough concepts (coding, databases, networks, logic) in plain words\n• Brainstorm project ideas, study routines, and problem-solving steps\n• Guide you through UniHub sections (Materials, Food, Events, schedule & GPA)\n• Chat through ideas so you don't feel stuck alone. What are we tackling today?";
+                }
+                if (/material|lecture|lab/.test(q)) {
+                    return "All lectures and lab materials live in the «Материалдар» section with search, category/course filters, and full-text modal reading. Need help understanding a specific topic from your coursework?";
+                }
+                if (/food|eat|cafeteria|coffee|2gis/.test(q)) {
+                    return "Check out the «Тамақтану» section for locations, price ranges, descriptions, and 2GIS links. Tell me what vibe or budget you want and I'll help you pick!";
+                }
+                if (/event|fest|activity/.test(q)) {
+                    return "The «Іс-шаралар» section shows dates, times, descriptions, registration, and interest counters. Great way to stay plugged into campus life!";
+                }
+                if (/gpa|grade|schedule/.test(q)) {
+                    return "Your dashboard handles schedules, grades, and GPA calculations. Want help planning scores or organizing your weekly routine?";
+                }
+                if (/code|js|javascript|html|css|python|sql|bug|error/.test(q)) {
+                    return "Let's debug and build! Share what you're trying to make and what behavior you're seeing, and we'll walk through the fix together.";
+                }
+                return `Great question about «${rawText}»! A practical way to approach it is to clarify the exact outcome you want, pick a low-friction first step, and iterate as you go. Give me a bit more context and I'll tailor a concrete plan for you!`;
+            }
+
+            if (/сәлем|ассалаумағалейкүм|қалайсың|хәл қалай|кеш жарық|қайырлы таң/.test(q)) {
+                return "Сәлем, дос! 😊 Хәлің қалай, күн қалай өтіп жатыр? Қысылма — оқу, код, жоба идеялары немесе өмірлік кеңес болсын, бірге ақылдасып, шешімін табайық!";
+            }
+            if (/көмек|не істей аласың|қандай көмек|дос|кеңесші/.test(q)) {
+                return "Мен сенің саған жақын досың әрі кеңесшің ретінде көмектесемін! Мысалы:\n• Күрделі тақырыптарды (бағдарламалау, ДҚБЖ, желі, логика) қарапайым тілде түсіндіремін\n• Жоба идеялары, оқу жоспары және шешім қабылдауға бірге ой қосамын\n• UniHub бөлімдері (Материалдар, Тамақтану, Іс-шаралар, кесте мен GPA) бойынша бағыт беремін\n• Көңіл күй, уақыт басқару және өмірлік сұрақтарға да ашық пікір айтамын.\nҚазір қай тақырыптан бастаймыз?";
+            }
+            if (/көңіл|шарша|мотивац|кеңес|демал|қорық|қиын/.test(q)) {
+                return "Түсінемін, дос — кейде бәрі бірден үйіліп қалғандай көрінеді. Мұндайда 10 минут тынығып, су ішіп, ең кішкентай 1 қадамды ғана таңда. Бәрін бір күнде мінсіз емес, бүгін бір қадам алға бассаң болды. Қазір сені не мазалап тұр?";
+            }
+            if (/материал|дәріс|зертхана/.test(q)) {
+                return "Дәрістер мен зертханалық жұмыстар «Материалдар» бөлімінде жинақталған — іздеу, санат/курс сүзгісі және толық мәтінді оқу терезесі бар. Қай пән немесе тақырып бойынша көмек керек екенін айтсаң, түсіндіріп беремін!";
+            }
+            if (/тамақ|асхана|жеу|кофе|2gis/.test(q)) {
+                return "«Тамақтану» бөлімінде мекенжай, баға диапазоны, сипаттама және 2GIS карта сілтемелері бар. Қандай тамақ немесе қандай баға іздеп жүргеніңді айтсаң, бірге таңдайық!";
+            }
+            if (/іс-шара|шара|fest|қатыс/.test(q)) {
+                return "«Іс-шаралар» бөлімінде өтетін күн, уақыт, сипаттама, қатысуға тіркелу және қызығушылық санауышы бар. Жаңа мүмкіндіктер мен таныстықтар үшін жақсы бөлім!";
+            }
+            if (/gpa|баға|журнал|кесте/.test(q)) {
+                return "Басты беттегі кесте мен журналда модульдер мен емтиханнан GPA есептеледі. Қандай бағаға шыққың келетінін айтсаң, қанша балл керегін бірге есептеп көрейік!";
+            }
+            if (/код|js|javascript|html|css|python|sql|қате|бағдарлама|it|жоба/.test(q)) {
+                return "Тамаша! Код немесе IT жоба болса, нақты не істегің келетінін және қандай жерде сұрақ туындағанын жаз — бірге талдап, нақты мысалмен көрсетемін.";
+            }
+
+            return `«${rawText}» деген сұрағың өте қызық екен! Мұндайда ең дұрысы: алдымен нақты қандай нәтиже қалайтыныңды анықтап, ең оңай бірінші қадамнан бастау. Толығырақ айтсаң, нақты әрі пайдалы кеңесімді айтайын!`;
+        }
+
+        function sendPromptText(text) {
+            const clean = String(text || "").trim();
+            if (!clean) return;
+            appendMessage(clean, "user");
+            const reply = buildFriendlyAdvisorReply(clean, lang);
+            setTimeout(() => appendMessage(reply, "bot"), 180);
+        }
+
+        function handleChatSend(e) {
+            e.preventDefault();
+            const input = document.getElementById("chatInput");
+            if (!input) return;
+            const val = input.value.trim();
+            if (!val) return;
+            input.value = "";
+            sendPromptText(val);
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const t = i18n[lang];
+            const name = document.getElementById("senderName").value.trim();
+            const email = document.getElementById("senderEmail").value.trim();
+            const message = document.getElementById("senderMessage").value.trim();
+            const errEl = document.getElementById("contactError");
+            const okEl = document.getElementById("contactSuccess");
+
+            errEl.style.display = "none";
+            okEl.style.display = "none";
+
+            if (!name || !email || !message) {
+                errEl.textContent = t.errFill;
+                errEl.style.display = "block";
+                return;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+                errEl.textContent = t.errEmail;
+                errEl.style.display = "block";
+                return;
+            }
+
+            const inbox = JSON.parse(localStorage.getItem("unihub_contact_messages") || "[]");
+            inbox.unshift({
+                id: Date.now(),
+                name,
+                email,
+                message,
+                reply: "",
+                date: new Date().toLocaleString()
+            });
+            localStorage.setItem("unihub_contact_messages", JSON.stringify(inbox));
+
+            document.getElementById("contactForm").reset();
+            okEl.style.display = "block";
+            renderAdminInbox();
+        }
+
+        function insertEmojiIntoReply(index, emoji) {
+            const input = document.getElementById(`replyInput_${index}`);
+            if (!input) return;
+            const start = input.selectionStart ?? input.value.length;
+            const end = input.selectionEnd ?? input.value.length;
+            const before = input.value.slice(0, start);
+            const after = input.value.slice(end);
+            const needSpaceBefore = before.length > 0 && !/\s$/.test(before);
+            const insertion = `${needSpaceBefore ? " " : ""}${emoji}`;
+            input.value = `${before}${insertion}${after}`;
+            input.focus();
+            const nextPos = start + insertion.length;
+            input.setSelectionRange(nextPos, nextPos);
+        }
+
+        function applyQuickReplyTemplate(index, templateText) {
+            const input = document.getElementById(`replyInput_${index}`);
+            if (!input) return;
+            input.value = templateText;
+            input.focus();
+        }
+
+        function copyReplyText(text, btnId) {
+            if (!text) return;
+            const t = i18n[lang];
+            const btn = document.getElementById(btnId);
+            const markCopied = () => {
+                if (!btn) return;
+                const old = btn.innerHTML;
+                btn.innerHTML = `<i class="fa-solid fa-check"></i> ${escapeHTML(t.copiedBtn)}`;
+                setTimeout(() => { btn.innerHTML = old; }, 1400);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(markCopied).catch(() => {});
+            }
+        }
+
+        function renderAdminInbox() {
+            const section = document.getElementById("adminMessagesSection");
+            const listEl = document.getElementById("adminMessagesList");
+            if (!section || !listEl) return;
+
+            const currentUser = JSON.parse(localStorage.getItem("unihub_current_user") || "null");
+            if (!currentUser || currentUser.role !== "admin") {
+                section.style.display = "none";
+                return;
+            }
+
+            section.style.display = "block";
+            const t = i18n[lang];
+            const inbox = JSON.parse(localStorage.getItem("unihub_contact_messages") || "[]");
+
+            if (inbox.length === 0) {
+                listEl.innerHTML = `<p style="opacity:0.7; font-size:13.5px;">—</p>`;
+                return;
+            }
+
+            listEl.innerHTML = inbox.map((item, idx) => {
+                const emojiButtons = ADMIN_EMOJIS.map(em =>
+                    `<button type="button" class="emoji-btn" onclick="insertEmojiIntoReply(${idx}, ${JSON.stringify(em)})" title="${em}">${em}</button>`
+                ).join("");
+
+                const quickTplButtons = (t.quickReplies || []).map(tpl =>
+                    `<button type="button" class="quick-chip" onclick="applyQuickReplyTemplate(${idx}, ${JSON.stringify(tpl)})">${escapeHTML(tpl)}</button>`
+                ).join("");
+
+                const copyBtnId = `copyReplyBtn_${idx}`;
+
+                return `
+                    <div class="admin-msg-item">
+                        <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                            <strong>${escapeHTML(item.name)} (${escapeHTML(item.email)})</strong>
+                            <small style="opacity:0.7;">${escapeHTML(item.date)}</small>
+                        </div>
+                        <p style="margin-top:8px; font-size:14px;">${escapeHTML(item.message)}</p>
+                        ${item.reply ? `
+                            <div class="admin-reply-box">
+                                <div><strong>${escapeHTML(t.adminRepliedLabel)}</strong> ${escapeHTML(item.reply)}</div>
+                                <button type="button" id="${copyBtnId}" class="mini-action-btn" onclick="copyReplyText(${JSON.stringify(item.reply)}, ${JSON.stringify(copyBtnId)})">
+                                    <i class="fa-regular fa-copy"></i> ${escapeHTML(t.copyBtn)}
+                                </button>
+                            </div>` : ""}
+                        <div style="display:flex; gap:8px; margin-top:12px;">
+                            <input type="text" id="replyInput_${idx}" placeholder="${escapeHTML(t.adminReplyPlaceholder)}" value="${escapeHTML(item.reply || "")}">
+                            <button type="button" class="btn btn-primary" onclick="saveAdminReply(${idx})">${escapeHTML(t.adminReplyBtn)}</button>
+                        </div>
+                        <div class="emoji-toolbar">
+                            <span style="font-size:12px; font-weight:700; opacity:0.78; margin-right:2px;">${escapeHTML(t.emojiLabel)}</span>
+                            ${emojiButtons}
+                        </div>
+                        <div class="quick-prompts" style="margin-top:8px; margin-bottom:0;">
+                            ${quickTplButtons}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function saveAdminReply(index) {
+            const inbox = JSON.parse(localStorage.getItem("unihub_contact_messages") || "[]");
+            const input = document.getElementById(`replyInput_${index}`);
+            if (!inbox[index] || !input) return;
+            inbox[index].reply = input.value.trim();
+            localStorage.setItem("unihub_contact_messages", JSON.stringify(inbox));
+            renderAdminInbox();
+        }
+
+        document.getElementById("themeToggle")?.addEventListener("click", () => {
+            document.body.classList.toggle("dark-mode");
+            localStorage.setItem("theme", document.body.classList.contains("dark-mode") ? "dark" : "light");
+            syncThemeButton();
+        });
+
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark-mode");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            setLanguage(lang);
+            appendMessage(i18n[lang].aiWelcome, "bot");
+        });
+    </script>
+</body>
+</html>

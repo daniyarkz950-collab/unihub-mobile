@@ -1,0 +1,288 @@
+/* =========================================
+   UniHub — Main CSS (Responsive & Unified)
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', Arial, Helvetica, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f7fb;
+    color: #1f2937;
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* =========================================
+   HEADER & NAVIGATION
+   ========================================= */
+
+header, .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+    box-shadow: 0 2px 18px rgba(0, 0, 0, 0.06);
+}
+
+nav, .site-nav {
+    max-width: 1400px;
+    min-height: 74px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #2563eb;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -0.8px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #6366f1;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #6C63FF, #7c3aed);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.nav-menu li a {
+    position: relative;
+    color: #374151;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-menu li a:hover,
+.nav-menu li a.active {
+    color: #6C63FF;
+}
+
+/* =========================================
+   HERO & CONTAINERS
+   ========================================= */
+
+.main-container {
+    max-width: 1400px;
+    margin: 28px auto;
+    padding: 0 20px;
+}
+
+.hero, .page-hero {
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 44px 24px;
+    color: #ffffff;
+    background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.18), transparent 40%),
+                linear-gradient(135deg, #6C63FF 0%, #4f46e5 55%, #7c3aed 100%);
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.hero-content, .page-hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+    animation: heroAppear 0.6s ease;
+}
+
+.hero h1, .page-hero h1 {
+    font-size: clamp(26px, 4.5vw, 48px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+    line-height: 1.15;
+}
+
+.hero p, .page-hero p {
+    max-width: 660px;
+    margin: 0 auto;
+    font-size: clamp(14px, 2vw, 17px);
+    line-height: 1.6;
+    opacity: 0.92;
+}
+
+/* =========================================
+   CARDS & GRIDS
+   ========================================= */
+
+.cards, .materials-grid, .feature-grid, .food-grid, .events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 22px;
+}
+
+.card, .material-card, .feature-card, .food-card, .event-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 22px;
+    border: 1px solid #edf0f5;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover, .material-card:hover, .feature-card:hover, .food-card:hover, .event-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(108, 99, 255, 0.1);
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+footer, .site-footer {
+    background: #111827;
+    color: #d1d5db;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 28px 32px;
+    font-size: 13px;
+    margin-top: 40px;
+}
+
+.site-footer .logo {
+    color: #ffffff;
+}
+
+/* =========================================
+   DARK MODE (.dark-mode)
+   ========================================= */
+
+body.dark-mode {
+    background-color: #0A0915;
+    color: #F1F5F9;
+}
+
+body.dark-mode header,
+body.dark-mode .site-header {
+    background: rgba(18, 16, 38, 0.92);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .logo,
+body.dark-mode .nav-menu li a {
+    color: #F1F5F9;
+}
+
+body.dark-mode .card,
+body.dark-mode .material-card,
+body.dark-mode .feature-card,
+body.dark-mode .food-card,
+body.dark-mode .event-card {
+    background: rgba(18, 16, 38, 0.92);
+    color: #F1F5F9;
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #F1F5F9;
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* =========================================
+   ANIMATIONS & MEDIA QUERIES
+   ========================================= */
+
+@keyframes heroAppear {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 900px) {
+    nav, .site-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 12px 16px;
+    }
+    .nav-menu {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-container {
+        padding: 0 14px;
+        margin: 18px auto;
+    }
+    .card, .food-card, .event-card {
+        padding: 18px;
+        border-radius: 18px;
+    }
+    footer, .site-footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px 16px;
+    }
+}

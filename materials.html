@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniHub — Оқу Материалдары</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --primary-glow: rgba(108, 99, 255, 0.35);
+            --secondary: #FF6584;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+
+            --bg-light: #F8F9FE;
+            --text-light: #1E1B4B;
+            --card-light: rgba(255, 255, 255, 0.95);
+            --border-light: rgba(108, 99, 255, 0.15);
+            --input-light: rgba(0, 0, 0, 0.03);
+
+            --bg-dark: #0A0915;
+            --text-dark: #F1F5F9;
+            --card-dark: rgba(18, 16, 38, 0.9);
+            --border-dark: rgba(255, 255, 255, 0.1);
+            --input-dark: rgba(255, 255, 255, 0.06);
+        }
+
+        body.dark-mode {
+            --bg: var(--bg-dark);
+            --text: var(--text-dark);
+            --card-bg: var(--card-dark);
+            --border-color: var(--border-dark);
+            --input-bg: var(--input-dark);
+        }
+
+        body:not(.dark-mode) {
+            --bg: var(--bg-light);
+            --text: var(--text-light);
+            --card-bg: var(--card-light);
+            --border-color: var(--border-light);
+            --input-bg: var(--input-light);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .glow-sphere-1, .glow-sphere-2 {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.45;
+        }
+        .glow-sphere-1 { width: 420px; height: 420px; background: #6C63FF; top: -100px; left: -100px; }
+        .glow-sphere-2 { width: 340px; height: 340px; background: #FF6584; bottom: -50px; right: -50px; }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 14px 24px;
+        }
+
+        .site-nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #6C63FF, #FF6584);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            box-shadow: 0 8px 20px var(--primary-glow);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text);
+            opacity: 0.78;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            opacity: 1;
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6C63FF, #4834D4);
+            color: white;
+            box-shadow: 0 6px 20px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px var(--primary-glow);
+        }
+
+        .btn-secondary {
+            background: var(--input-bg);
+            color: var(--text);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 28px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 26px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            margin-bottom: 24px;
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.15), rgba(255, 101, 132, 0.1));
+            border: 1px solid var(--primary-glow);
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--input-bg);
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.25s ease;
+        }
+
+        select option {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 22px;
+            margin-top: 20px;
+        }
+
+        .material-card {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .material-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 35px rgba(108, 99, 255, 0.12);
+        }
+
+        .mat-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+
+        .badge-lecture { background: rgba(108, 99, 255, 0.15); color: #6C63FF; }
+        .badge-lab { background: rgba(16, 185, 129, 0.15); color: #10B981; }
+        .badge-practice { background: rgba(245, 158, 11, 0.15); color: #F59E0B; }
+        .badge-coursework { background: rgba(239, 68, 68, 0.15); color: #EF4444; }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            padding: 18px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 740px;
+            max-height: 85vh;
+            padding: 32px;
+            border-radius: 26px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            transform: scale(0.96);
+            transition: transform 0.25s ease;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+
+        .sync-toast {
+            position: fixed;
+            top: 84px;
+            right: 24px;
+            background: #10B981;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 28px;
+            font-weight: 700;
+            font-size: 13px;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transform: translateY(-40px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .sync-toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .lang-btn-group {
+            display: flex;
+            gap: 5px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .site-header { padding: 12px 16px; }
+            .nav-menu { gap: 12px; }
+            .nav-menu a { font-size: 13px; }
+            .card { padding: 18px; border-radius: 20px; }
+            .modal-card { padding: 24px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-sphere-1"></div>
+    <div class="glow-sphere-2"></div>
+
+    <div id="syncToast" class="sync-toast" role="status" aria-live="polite">
+        <i class="fa-solid fa-rotate"></i>
+        <span data-i18n="syncText">Деректер нақты уақытта жаңартылды!</span>
+    </div>
+
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Primary Navigation">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">U</div> UniHub
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html" data-i18n="navHome"><i class="fa-solid fa-house"></i> Басты Басқару</a></li>
+                <li><a href="materials.html" class="active" data-i18n="navMaterials"><i class="fa-solid fa-book"></i> Материалдар</a></li>
+                <li><a href="food.html" data-i18n="navFood"><i class="fa-solid fa-utensils"></i> Тамақтану</a></li>
+                <li><a href="events.html" data-i18n="navEvents"><i class="fa-solid fa-calendar"></i> Іс-шаралар</a></li>
+                <li><a href="contact.html" data-i18n="contact"><i class="fa-solid fa-envelope"></i> Байланыс</a></li>
+            </ul>
+
+            <div class="header-actions">
+                <div class="lang-btn-group" role="group" aria-label="Language Switcher">
+                    <button onclick="setLanguage('kk')" id="langKK" class="lang-btn active" type="button">QAZ</button>
+                    <button onclick="setLanguage('ru')" id="langRU" class="lang-btn" type="button">RUS</button>
+                    <button onclick="setLanguage('en')" id="langEN" class="lang-btn" type="button">ENG</button>
+                </div>
+
+                <button id="themeToggle" class="btn btn-secondary" style="padding: 8px 14px;" type="button">
+                    <i id="themeIcon" class="fa-solid fa-moon"></i>
+                    <span id="themeLabel" data-i18n="themeNight">Түн</span>
+                </button>
+
+                <a href="index.html" class="btn btn-secondary" style="padding: 8px 14px;">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span data-i18n="backBtn">Қайту</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-container">
+
+        <section class="card page-hero">
+            <h1 data-i18n="materialsPageTitle" style="font-size: clamp(24px, 4vw, 32px); font-weight: 800; margin-bottom: 10px;">Оқу Материалдары мен Лекциялар</h1>
+            <p data-i18n="materialsPageText" style="font-size: 15px; opacity: 0.8; max-width: 650px; margin: 0 auto;">Студенттерге қажетті барлық дәрістер, зертханалық және практикалық жұмыстар жинағы.</p>
+        </section>
+
+        <!-- TEACHER MATERIAL UPLOAD PANEL -->
+        <section id="teacherUploadSection" class="card" style="display: none; border-color: #F59E0B;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+                <div style="width: 40px; height: 40px; background: rgba(245, 158, 11, 0.15); color: #F59E0B; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px;">
+                    <i class="fa-solid fa-folder-plus"></i>
+                </div>
+                <div>
+                    <h2 data-i18n="teacherUploadTitle" style="font-size: 20px; font-weight: 800;">Мұғалім панелі: Жаңа материал немесе лекция қосу</h2>
+                    <p data-i18n="teacherUploadSub" style="font-size: 13px; opacity: 0.75;">Студенттер оқи алатындай етіп лекция немесе лаборатория мәтінін енгізіңіз</p>
+                </div>
+            </div>
+
+            <form id="materialForm" onsubmit="handleAddNewMaterial(event)" style="display: flex; flex-direction: column; gap: 16px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+                    <div>
+                        <label for="matTitle" data-i18n="labelMatTitle" style="font-size: 12px; font-weight: 700; display: block; margin-bottom: 6px;">Материал тақырыбы</label>
+                        <input type="text" id="matTitle" placeholder="JavaScript" required>
+                    </div>
+                    <div>
+                        <label for="matSubject" data-i18n="labelMatSubject" style="font-size: 12px; font-weight: 700; display: block; margin-bottom: 6px;">Пән атауы</label>
+                        <input type="text" id="matSubject" placeholder="Веб-бағдарламалау" required>
+                    </div>
+                    <div>
+                        <label for="matCategory" data-i18n="labelMatCat" style="font-size: 12px; font-weight: 700; display: block; margin-bottom: 6px;">Санаты</label>
+                        <select id="matCategory">
+                            <option value="lecture" data-i18n="catLecture">Дәріс</option>
+                            <option value="laboratory" data-i18n="catLab">Зертханалық жұмыс</option>
+                            <option value="practice" data-i18n="catPractice">Практикалық жұмыс</option>
+                            <option value="courseWork" data-i18n="catCourseWork">Курстық жұмыс</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="matCourse" data-i18n="labelMatCourse" style="font-size: 12px; font-weight: 700; display: block; margin-bottom: 6px;">Курс</label>
+                        <select id="matCourse">
+                            <option value="1" data-i18n="course1">1-курс</option>
+                            <option value="2" data-i18n="course2">2-курс</option>
+                            <option value="3" data-i18n="course3">3-курс</option>
+                            <option value="4" selected data-i18n="course4">4-курс</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="matResource" data-i18n="labelMatResource" style="font-size: 12px; font-weight: 700; display: block; margin-bottom: 6px;">Материал сілтемесі немесе файл атауы</label>
+                    <input type="text" id="matResource" placeholder="https://github.com/... немесе lecture-01.pdf">
+                </div>
+
+                <div>
+                    <label for="matContent" data-i18n="labelMatContent" style="font-size: 12px; font-weight: 700; display: block; margin-bottom: 6px;">Лекция немесе зертханалық жұмыстың толық мәтіні</label>
+                    <textarea id="matContent" rows="6" placeholder="Оқу материалының толық мәтінін енгізіңіз..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: fit-content; padding: 12px 24px;">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span data-i18n="btnPublishMat">Материалды Жүктеу / Жариялау</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- SEARCH & FILTER -->
+        <section class="card">
+            <h2 data-i18n="filterTitle" style="font-size: 18px; font-weight: 800;"><i class="fa-solid fa-filter"></i> Материалдарды іздеу және сүзу</h2>
+            <div class="filters-grid">
+                <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Іздеу (тақырып, автор немесе пән)..." oninput="filterMaterials()">
+                <select id="filterCategory" onchange="filterMaterials()">
+                    <option value="all" data-i18n="allCategories">Барлық санаттар</option>
+                    <option value="lecture" data-i18n="catLecture">Дәріс</option>
+                    <option value="laboratory" data-i18n="catLab">Зертханалық жұмыс</option>
+                    <option value="practice" data-i18n="catPractice">Практикалық жұмыс</option>
+                    <option value="courseWork" data-i18n="catCourseWork">Курстық жұмыс</option>
+                </select>
+                <select id="filterCourse" onchange="filterMaterials()">
+                    <option value="all" data-i18n="allCourses">Барлық курстар</option>
+                    <option value="1" data-i18n="course1">1-курс</option>
+                    <option value="2" data-i18n="course2">2-курс</option>
+                    <option value="3" data-i18n="course3">3-курс</option>
+                    <option value="4" data-i18n="course4">4-курс</option>
+                </select>
+                <button onclick="clearFilters()" class="btn btn-secondary" style="justify-content: center;" type="button">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span data-i18n="clearFilters">Тазарту</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- MATERIALS LIST -->
+        <section class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+                <h2 data-i18n="availableMaterials" style="font-size: 20px; font-weight: 800;">Қолжетімді Материалдар</h2>
+                <span id="materialsCountBadge" style="font-size: 13px; opacity: 0.75; font-weight: 700;">Барлығы: 0</span>
+            </div>
+
+            <div id="materialsContainer" class="materials-grid"></div>
+
+            <div id="noResults" style="text-align: center; padding: 40px; display: none;">
+                <i class="fa-solid fa-folder-open" style="font-size: 48px; opacity: 0.3; margin-bottom: 14px;"></i>
+                <h3 data-i18n="noResultsTitle" style="font-size: 18px; font-weight: 700;">Материал табылмады</h3>
+                <p data-i18n="noResultsText" style="font-size: 14px; opacity: 0.7; margin-top: 5px;">Іздеу шарттарын өзгертіп көріңіз.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- READER MODAL -->
+    <div id="readerModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <button onclick="closeReaderModal()" type="button" aria-label="Close" style="position: absolute; top: 18px; right: 18px; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text);">&times;</button>
+
+            <div id="modalBadge" class="mat-badge badge-lecture" style="margin-bottom: 14px;">Дәріс</div>
+            <h2 id="modalTitle" style="font-size: 24px; font-weight: 800; margin-bottom: 8px; color: var(--primary);">Тақырып атауы</h2>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; opacity: 0.75; margin-bottom: 12px;">
+                <span><i class="fa-solid fa-book-bookmark"></i> <strong id="modalSubject">Пән</strong></span>
+                <span><i class="fa-solid fa-graduation-cap"></i> <strong id="modalCourse">Курс</strong></span>
+                <span><i class="fa-solid fa-calendar"></i> <strong id="modalDate">Күні</strong></span>
+            </div>
+            <div id="modalResourceBox" style="margin-bottom: 16px; font-size: 13px;"></div>
+
+            <hr style="border: none; border-top: 1px solid var(--border-color); margin-bottom: 18px;">
+
+            <div id="modalContentText" style="font-size: 15px; line-height: 1.8; white-space: pre-line; opacity: 0.92;"></div>
+
+            <div style="margin-top: 28px; text-align: right;">
+                <button onclick="closeReaderModal()" class="btn btn-primary" style="padding: 10px 24px;" type="button" data-i18n="closeModal">Жабу</button>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 36px 20px; border-top: 1px solid var(--border-color); opacity: 0.75; font-size: 13px; margin-top: 40px;" data-i18n="footerText">
+        © 2026 UniHub Academic LMS Platform. Барлық құқықтар қорғалған.
+    </footer>
+
+    <script>
+        const translations = {
+            kk: {
+                syncText: "Деректер нақты уақытта жаңартылды!",
+                navHome: "Басты Басқару", navMaterials: "Материалдар", navFood: "Тамақтану", navEvents: "Іс-шаралар", contact: "Байланыс",
+                themeNight: "Түн", themeDay: "Күн", backBtn: "Қайту",
+                materialsPageTitle: "Оқу Материалдары мен Лекциялар",
+                materialsPageText: "Студенттерге қажетті барлық дәрістер, зертханалық және практикалық жұмыстар жинағы.",
+                teacherUploadTitle: "Мұғалім панелі: Жаңа материал немесе лекция қосу",
+                teacherUploadSub: "Студенттер оқи алатындай етіп лекция немесе лаборатория мәтінін енгізіңіз",
+                labelMatTitle: "Материал тақырыбы",
+                labelMatSubject: "Пән атауы",
+                labelMatCat: "Санаты",
+                labelMatCourse: "Курс",
+                labelMatResource: "Материал сілтемесі немесе файл атауы",
+                labelMatContent: "Лекция немесе зертханалық жұмыстың толық мәтіні",
+                btnPublishMat: "Материалды Жүктеу / Жариялау",
+                filterTitle: "Материалдарды іздеу және сүзу",
+                searchPlaceholder: "Іздеу (тақырып, автор немесе пән)...",
+                allCategories: "Барлық санаттар",
+                allCourses: "Барлық курстар",
+                course1: "1-курс", course2: "2-курс", course3: "3-курс", course4: "4-курс",
+                clearFilters: "Тазарту",
+                availableMaterials: "Қолжетімді Материалдар",
+                totalLabel: "Барлығы",
+                subjectLabel: "Пән",
+                fileLabel: "Файл / Сілтеме",
+                openLink: "Сілтемені ашу",
+                noResultsTitle: "Материал табылмады",
+                noResultsText: "Іздеу шарттарын өзгертіп көріңіз.",
+                catLecture: "Дәріс",
+                catLab: "Зертханалық жұмыс",
+                catPractice: "Практикалық жұмыс",
+                catCourseWork: "Курстық жұмыс",
+                openMaterial: "Материалды ашу",
+                closeModal: "Жабу",
+                footerText: "© 2026 UniHub Academic LMS Platform. Барлық құқықтар қорғалған.",
+                alertFillAll: "Барлық міндетті өрістерді толтырыңыз!"
+            },
+            ru: {
+                syncText: "Данные успешно обновлены в реальном времени!",
+                navHome: "Управление", navMaterials: "Материалы", navFood: "Питание", navEvents: "События", contact: "Контакты",
+                themeNight: "Ночь", themeDay: "День", backBtn: "Назад",
+                materialsPageTitle: "Учебные Материалы и Лекции",
+                materialsPageText: "Сборник всех необходимых лекций, лабораторных и практических работ для студентов.",
+                teacherUploadTitle: "Панель преподавателя: Добавить материал или лекцию",
+                teacherUploadSub: "Введите текст лекции или лабораторной работы для студентов",
+                labelMatTitle: "Название материала",
+                labelMatSubject: "Название предмета",
+                labelMatCat: "Категория",
+                labelMatCourse: "Курс",
+                labelMatResource: "Ссылка на материал или имя файла",
+                labelMatContent: "Полный текст лекции или лабораторной работы",
+                btnPublishMat: "Опубликовать материал",
+                filterTitle: "Поиск и фильтрация материалов",
+                searchPlaceholder: "Поиск (тема, автор или предмет)...",
+                allCategories: "Все категории",
+                allCourses: "Все курсы",
+                course1: "1 курс", course2: "2 курс", course3: "3 курс", course4: "4 курс",
+                clearFilters: "Очистить",
+                availableMaterials: "Доступные Материалы",
+                totalLabel: "Всего",
+                subjectLabel: "Предмет",
+                fileLabel: "Файл / Ссылка",
+                openLink: "Открыть ссылку",
+                noResultsTitle: "Материалы не найдены",
+                noResultsText: "Попробуйте изменить параметры поиска.",
+                catLecture: "Лекция",
+                catLab: "Лабораторная работа",
+                catPractice: "Практическая работа",
+                catCourseWork: "Курсовая работа",
+                openMaterial: "Открыть материал",
+                closeModal: "Закрыть",
+                footerText: "© 2026 UniHub Academic LMS Platform. Все права защищены.",
+                alertFillAll: "Заполните все обязательные поля!"
+            },
+            en: {
+                syncText: "Data synchronized successfully in real-time!",
+                navHome: "Dashboard", navMaterials: "Materials", navFood: "Food", navEvents: "Events", contact: "Contact",
+                themeNight: "Dark", themeDay: "Light", backBtn: "Back",
+                materialsPageTitle: "Study Materials & Lectures",
+                materialsPageText: "A collection of all necessary lectures, laboratory and practical works for students.",
+                teacherUploadTitle: "Teacher Panel: Add New Material or Lecture",
+                teacherUploadSub: "Enter lecture or lab text so students can read and study",
+                labelMatTitle: "Material Title",
+                labelMatSubject: "Subject Name",
+                labelMatCat: "Category",
+                labelMatCourse: "Course",
+                labelMatResource: "Material link or file name",
+                labelMatContent: "Full text of lecture or laboratory work",
+                btnPublishMat: "Publish Material",
+                filterTitle: "Search and Filter Materials",
+                searchPlaceholder: "Search (title, author or subject)...",
+                allCategories: "All categories",
+                allCourses: "All courses",
+                course1: "Year 1", course2: "Year 2", course3: "Year 3", course4: "Year 4",
+                clearFilters: "Clear",
+                availableMaterials: "Available Materials",
+                totalLabel: "Total",
+                subjectLabel: "Subject",
+                fileLabel: "File / Link",
+                openLink: "Open link",
+                noResultsTitle: "No materials found",
+                noResultsText: "Try changing your search parameters.",
+                catLecture: "Lecture",
+                catLab: "Laboratory",
+                catPractice: "Practice",
+                catCourseWork: "Course Work",
+                openMaterial: "Open Material",
+                closeModal: "Close",
+                footerText: "© 2026 UniHub Academic LMS Platform. All rights reserved.",
+                alertFillAll: "Please fill in all required fields!"
+            }
+        };
+
+        function escapeHTML(str = "") {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function formatCourse(course) {
+            const t = translations[currentLang];
+            const map = { "1": t.course1, "2": t.course2, "3": t.course3, "4": t.course4 };
+            return map[String(course)] || `${course}`;
+        }
+
+        function isSafeUrl(val = "") {
+            return /^https?:\/\//i.test(String(val).trim());
+        }
+
+        let currentLang = localStorage.getItem("language") || "kk";
+        if (!translations[currentLang]) currentLang = "kk";
+
+        const currentUser = JSON.parse(localStorage.getItem("unihub_current_user")) || null;
+
+        let materialsList = JSON.parse(localStorage.getItem("unihub_materials")) || [
+            {
+                id: 1,
+                title: "Веб-қосымшалар архитектурасы және HTML/CSS/JS негіздері",
+                subject: "Веб-бағдарламалау",
+                category: "lecture",
+                course: "4",
+                author: "Толыбаева Гүлнар",
+                date: "2026-10-12",
+                resource: "web-architecture-lecture.pdf",
+                content: "Бұл дәрісте заманауи веб-қосымшалардың құрылымы, семантикалық HTML5, адаптивті CSS3 және JavaScript арқылы DOM басқару мен деректерді сақтау қағидаттары қарастырылады."
+            },
+            {
+                id: 2,
+                title: "MySQL деректер базасын жобалау және SQL сұраулары",
+                subject: "Деректер Базасы",
+                category: "laboratory",
+                course: "3",
+                author: "Толыбаева Гүлнар",
+                date: "2026-10-20",
+                resource: "mysql-lab-guide.pdf",
+                content: "Зертханалық жұмыстың мақсаты: Реляциялық деректер базасын құру, кестелер арасындағы байланыстарды орнату және SELECT, JOIN, GROUP BY сұрауларын орындау."
+            },
+            {
+                id: 3,
+                title: "Блокчейн және смарт-контрактілер қауіпсіздігі",
+                subject: "Блокчейн Жүйелері",
+                category: "practice",
+                course: "4",
+                author: "Абдували Данияр",
+                date: "2026-11-02",
+                resource: "https://github.com",
+                content: "Практикалық сабақта орталықтандырылмаған жүйелердің жұмыс принципі, транзакциялардың тұтастығы және смарт-контрактілерді тексеру тәсілдері талданады."
+            }
+        ];
+
+        function syncThemeButton() {
+            const isDark = document.body.classList.contains("dark-mode");
+            const icon = document.getElementById("themeIcon");
+            const label = document.getElementById("themeLabel");
+            const t = translations[currentLang];
+
+            if (icon) icon.className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+            if (label) {
+                label.setAttribute("data-i18n", isDark ? "themeDay" : "themeNight");
+                label.textContent = isDark ? t.themeDay : t.themeNight;
+            }
+        }
+
+        function setLanguage(lang) {
+            currentLang = translations[lang] ? lang : "kk";
+            localStorage.setItem("language", currentLang);
+            document.documentElement.lang = currentLang === "kk" ? "kk" : currentLang;
+
+            document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.remove("active"));
+            const activeBtn = document.getElementById(`lang${currentLang.toUpperCase()}`);
+            if (activeBtn) activeBtn.classList.add("active");
+
+            const t = translations[currentLang];
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (t[key]) el.textContent = t[key];
+            });
+
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+                const key = el.getAttribute("data-i18n-placeholder");
+                if (t[key]) el.placeholder = t[key];
+            });
+
+            syncThemeButton();
+            renderMaterials();
+        }
+
+        function initMaterialsPage() {
+            const uploadSection = document.getElementById("teacherUploadSection");
+            if (uploadSection) {
+                const canUpload = currentUser && (currentUser.role === "teacher" || currentUser.role === "admin");
+                uploadSection.style.display = canUpload ? "block" : "none";
+            }
+            renderMaterials();
+        }
+
+        function handleAddNewMaterial(e) {
+            e.preventDefault();
+            const title = document.getElementById("matTitle").value.trim();
+            const subject = document.getElementById("matSubject").value.trim();
+            const category = document.getElementById("matCategory").value;
+            const course = document.getElementById("matCourse").value;
+            const resource = document.getElementById("matResource").value.trim();
+            const content = document.getElementById("matContent").value.trim();
+
+            if (!title || !subject || !content) {
+                alert(translations[currentLang].alertFillAll);
+                return;
+            }
+
+            const newMat = {
+                id: Date.now(),
+                title,
+                subject,
+                category,
+                course,
+                author: currentUser ? currentUser.name : "Толыбаева Гүлнар",
+                date: new Date().toISOString().split("T")[0],
+                resource: resource || "material-notes.pdf",
+                content
+            };
+
+            materialsList.unshift(newMat);
+            localStorage.setItem("unihub_materials", JSON.stringify(materialsList));
+
+            document.getElementById("materialForm").reset();
+            renderMaterials();
+            showSyncToast();
+        }
+
+        function renderResourceHtml(resource, openLinkLabel) {
+            if (!resource) return "";
+            if (isSafeUrl(resource)) {
+                return `<a href="${escapeHTML(resource)}" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 700; text-decoration: none;"><i class="fa-solid fa-link"></i> ${escapeHTML(openLinkLabel)}</a>`;
+            }
+            return `<span style="font-size: 12px; opacity: 0.8;"><i class="fa-solid fa-file-lines" style="color: var(--primary);"></i> ${escapeHTML(resource)}</span>`;
+        }
+
+        function renderMaterials() {
+            const container = document.getElementById("materialsContainer");
+            const noResults = document.getElementById("noResults");
+            const countBadge = document.getElementById("materialsCountBadge");
+            if (!container) return;
+
+            const searchTxt = (document.getElementById("searchInput")?.value || "").toLowerCase().trim();
+            const filterCat = document.getElementById("filterCategory")?.value || "all";
+            const filterCrs = document.getElementById("filterCourse")?.value || "all";
+
+            container.innerHTML = "";
+            let visibleCount = 0;
+            const t = translations[currentLang];
+
+            materialsList.forEach(m => {
+                const author = m.author || "Толыбаева Гүлнар";
+                const date = m.date || "2026-10-15";
+                const resource = m.resource || "lecture-material.pdf";
+
+                const matchesSearch =
+                    m.title.toLowerCase().includes(searchTxt) ||
+                    m.subject.toLowerCase().includes(searchTxt) ||
+                    author.toLowerCase().includes(searchTxt);
+                const matchesCat = filterCat === "all" || m.category === filterCat;
+                const matchesCrs = filterCrs === "all" || String(m.course) === String(filterCrs);
+
+                if (matchesSearch && matchesCat && matchesCrs) {
+                    visibleCount++;
+
+                    let badgeClass = "badge-lecture";
+                    let catName = t.catLecture;
+                    if (m.category === "laboratory") { badgeClass = "badge-lab"; catName = t.catLab; }
+                    else if (m.category === "practice") { badgeClass = "badge-practice"; catName = t.catPractice; }
+                    else if (m.category === "courseWork") { badgeClass = "badge-coursework"; catName = t.catCourseWork; }
+
+                    const card = document.createElement("article");
+                    card.className = "material-card";
+                    card.innerHTML = `
+                        <div>
+                            <span class="mat-badge ${badgeClass}">${escapeHTML(catName)}</span>
+                            <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 8px;">${escapeHTML(m.title)}</h3>
+                            <p style="font-size: 13px; opacity: 0.78; margin-bottom: 8px;">
+                                <i class="fa-solid fa-book"></i> <strong>${escapeHTML(t.subjectLabel)}:</strong> ${escapeHTML(m.subject)} |
+                                <i class="fa-solid fa-graduation-cap"></i> ${escapeHTML(formatCourse(m.course))}
+                            </p>
+                            <p style="font-size: 12px; opacity: 0.72; margin-bottom: 12px;">
+                                <i class="fa-solid fa-calendar-day"></i> ${escapeHTML(date)}
+                            </p>
+                            <div style="margin-bottom: 14px;">
+                                ${renderResourceHtml(resource, t.openLink)}
+                            </div>
+                            <p style="font-size: 14px; opacity: 0.85; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 20px;">${escapeHTML(m.content)}</p>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--border-color); padding-top: 14px;">
+                            <span style="font-size: 12px; opacity: 0.72;"><i class="fa-solid fa-user-pen"></i> ${escapeHTML(author)}</span>
+                            <button onclick="openMaterialModal(${Number(m.id)})" class="btn btn-primary" style="padding: 8px 15px; font-size: 12px;" type="button">
+                                <i class="fa-solid fa-book-open"></i> ${escapeHTML(t.openMaterial)}
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                }
+            });
+
+            if (countBadge) countBadge.textContent = `${t.totalLabel}: ${visibleCount}`;
+            if (noResults) noResults.style.display = visibleCount === 0 ? "block" : "none";
+        }
+
+        function filterMaterials() {
+            renderMaterials();
+        }
+
+        function clearFilters() {
+            document.getElementById("searchInput").value = "";
+            document.getElementById("filterCategory").value = "all";
+            document.getElementById("filterCourse").value = "all";
+            renderMaterials();
+        }
+
+        function openMaterialModal(id) {
+            const mat = materialsList.find(m => Number(m.id) === Number(id));
+            if (!mat) return;
+
+            const t = translations[currentLang];
+            let catName = t.catLecture;
+            let badgeClass = "badge-lecture";
+            if (mat.category === "laboratory") { badgeClass = "badge-lab"; catName = t.catLab; }
+            else if (mat.category === "practice") { badgeClass = "badge-practice"; catName = t.catPractice; }
+            else if (mat.category === "courseWork") { badgeClass = "badge-coursework"; catName = t.catCourseWork; }
+
+            const modalBadge = document.getElementById("modalBadge");
+            modalBadge.className = `mat-badge ${badgeClass}`;
+            modalBadge.textContent = catName;
+
+            document.getElementById("modalTitle").textContent = mat.title;
+            document.getElementById("modalSubject").textContent = mat.subject;
+            document.getElementById("modalCourse").textContent = `${formatCourse(mat.course)} (${mat.author || "Толыбаева Гүлнар"})`;
+            document.getElementById("modalDate").textContent = mat.date || "2026-10-15";
+
+            const resBox = document.getElementById("modalResourceBox");
+            if (resBox) {
+                resBox.innerHTML = mat.resource
+                    ? `<strong>${escapeHTML(t.fileLabel)}:</strong> ${renderResourceHtml(mat.resource, t.openLink)}`
+                    : "";
+            }
+
+            document.getElementById("modalContentText").textContent = mat.content;
+            document.getElementById("readerModal").classList.add("active");
+        }
+
+        function closeReaderModal() {
+            document.getElementById("readerModal").classList.remove("active");
+        }
+
+        document.getElementById("readerModal").addEventListener("click", (e) => {
+            if (e.target.id === "readerModal") closeReaderModal();
+        });
+
+        function showSyncToast() {
+            const toast = document.getElementById("syncToast");
+            if (!toast) return;
+            toast.classList.add("show");
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+        }
+
+        const themeToggle = document.getElementById("themeToggle");
+        if (themeToggle) {
+            themeToggle.addEventListener("click", () => {
+                document.body.classList.toggle("dark-mode");
+                const isDark = document.body.classList.contains("dark-mode");
+                localStorage.setItem("theme", isDark ? "dark" : "light");
+                syncThemeButton();
+            });
+        }
+
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark-mode");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            setLanguage(currentLang);
+            initMaterialsPage();
+        });
+    </script>
+</body>
+</html>

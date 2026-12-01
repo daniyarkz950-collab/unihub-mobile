@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">UniHub — Global Academic Ecosystem</title>
+    <meta name="description" id="metaDescription" content="UniHub — студенттерге, оқытушыларға және әкімшілерге арналған академиялық басқару жүйесі: сабақ кестесі, электронды журнал, GPA және оқу материалдары.">
+    <meta name="keywords" content="UniHub, LMS, академиялық платформа, студент порталы, электронды журнал, GPA, сабақ кестесі">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="UniHub — Global Academic Ecosystem">
+    <meta property="og:description" content="Сабақ кестесі, бағалар журналы, GPA есептеу және оқу материалдарына арналған бірыңғай платформа.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --primary-hover: #7E76FF;
+            --primary-glow: rgba(108, 99, 255, 0.35);
+            --secondary: #FF6584;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+
+            --bg-light: #F8F9FE;
+            --text-light: #1E1B4B;
+            --card-light: rgba(255, 255, 255, 0.92);
+            --border-light: rgba(108, 99, 255, 0.16);
+            --input-light: rgba(0, 0, 0, 0.03);
+
+            --bg-dark: #070711;
+            --text-dark: #F4F6FF;
+            --card-dark: linear-gradient(155deg, rgba(22, 20, 48, 0.88) 0%, rgba(12, 11, 28, 0.92) 100%);
+            --border-dark: rgba(139, 133, 255, 0.18);
+            --input-dark: rgba(255, 255, 255, 0.045);
+        }
+
+        body.dark-mode {
+            --bg: var(--bg-dark);
+            --text: var(--text-dark);
+            --card-bg: var(--card-dark);
+            --border-color: var(--border-dark);
+            --input-bg: var(--input-dark);
+        }
+
+        body:not(.dark-mode) {
+            --bg: var(--bg-light);
+            --text: var(--text-light);
+            --card-bg: var(--card-light);
+            --border-color: var(--border-light);
+            --input-bg: var(--input-light);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            transition: background-color 0.35s ease, color 0.35s ease;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body.dark-mode {
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(108, 99, 255, 0.14), transparent 36%),
+                radial-gradient(circle at 88% 18%, rgba(255, 101, 132, 0.09), transparent 34%),
+                radial-gradient(circle at 50% 100%, rgba(56, 189, 248, 0.06), transparent 45%);
+        }
+
+        .glow-sphere-1, .glow-sphere-2 {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(130px);
+            z-index: -1;
+            pointer-events: none;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .glow-sphere-1 {
+            width: 440px;
+            height: 440px;
+            background: #6C63FF;
+            top: -120px;
+            left: -120px;
+            opacity: 0.42;
+        }
+        .glow-sphere-2 {
+            width: 360px;
+            height: 360px;
+            background: #FF6584;
+            bottom: -70px;
+            right: -70px;
+            opacity: 0.36;
+        }
+
+        body.dark-mode .glow-sphere-1 {
+            background: radial-gradient(circle, #6C63FF 0%, #3B28CC 70%);
+            opacity: 0.24;
+        }
+        body.dark-mode .glow-sphere-2 {
+            background: radial-gradient(circle, #FF6584 0%, #9D174D 70%);
+            opacity: 0.17;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--card-bg);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 14px 24px;
+            transition: background 0.35s ease, border-color 0.35s ease;
+        }
+
+        body.dark-mode .site-header {
+            background: rgba(10, 9, 22, 0.78);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .site-nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #6C63FF, #FF6584);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            box-shadow: 0 8px 22px var(--primary-glow);
+        }
+
+        body.dark-mode .logo-icon {
+            box-shadow: 0 0 24px rgba(108, 99, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text);
+            opacity: 0.76;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 2px;
+            position: relative;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            opacity: 1;
+            color: #8E87FF;
+        }
+
+        body:not(.dark-mode) .nav-menu a:hover,
+        body:not(.dark-mode) .nav-menu a.active {
+            color: var(--primary);
+        }
+
+        .nav-menu a.active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 2px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #6C63FF, #FF6584);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6C63FF, #4E3CE8);
+            color: white;
+            box-shadow: 0 6px 20px var(--primary-glow);
+        }
+
+        body.dark-mode .btn-primary {
+            box-shadow: 0 6px 24px rgba(108, 99, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(108, 99, 255, 0.48);
+        }
+
+        .btn-secondary {
+            background: var(--input-bg);
+            color: var(--text);
+            border: 1px solid var(--border-color);
+        }
+
+        body.dark-mode .btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .btn-secondary:hover {
+            border-color: #7E76FF;
+            color: #9C96FF;
+            background: rgba(108, 99, 255, 0.08);
+        }
+
+        .role-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .badge-student { background: rgba(16, 185, 129, 0.16); color: #34D399; border: 1px solid rgba(52, 211, 153, 0.32); }
+        .badge-teacher { background: rgba(245, 158, 11, 0.16); color: #FBBF24; border: 1px solid rgba(251, 191, 36, 0.32); }
+        .badge-admin { background: rgba(239, 68, 68, 0.16); color: #F87171; border: 1px solid rgba(248, 113, 113, 0.32); }
+
+        body:not(.dark-mode) .badge-student { color: #059669; }
+        body:not(.dark-mode) .badge-teacher { color: #D97706; }
+        body:not(.dark-mode) .badge-admin { color: #DC2626; }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 28px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 26px;
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
+            margin-bottom: 24px;
+            position: relative;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+        }
+
+        body.dark-mode .card {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        }
+
+        body.dark-mode .card:hover {
+            border-color: rgba(139, 133, 255, 0.3);
+        }
+
+        .hero-card {
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.16), rgba(255, 101, 132, 0.1)) !important;
+            border: 1px solid rgba(139, 133, 255, 0.34) !important;
+        }
+
+        body.dark-mode .hero-card {
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.2), rgba(26, 22, 58, 0.88) 55%, rgba(255, 101, 132, 0.12)) !important;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(108, 99, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        .quick-access-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+
+        .access-card {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+            text-decoration: none;
+            color: var(--text);
+            display: block;
+        }
+
+        body.dark-mode .access-card {
+            background: rgba(255, 255, 255, 0.03);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .access-card:hover {
+            transform: translateY(-4px);
+            border-color: #8E87FF;
+        }
+
+        body.dark-mode .access-card:hover {
+            background: rgba(108, 99, 255, 0.1);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5), 0 0 22px rgba(108, 99, 255, 0.18);
+        }
+
+        .access-icon {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .stat-tile {
+            background: rgba(108, 99, 255, 0.08);
+            padding: 16px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        body.dark-mode .stat-tile {
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(255, 255, 255, 0.09);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 14px;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            text-align: left;
+            min-width: 780px;
+        }
+
+        th, td {
+            padding: 13px 14px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        th {
+            font-weight: 700;
+            color: #9690FF;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        body:not(.dark-mode) th {
+            color: var(--primary);
+        }
+
+        body.dark-mode thead tr {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        tr:hover {
+            background: rgba(108, 99, 255, 0.06);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--input-bg);
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        body.dark-mode input,
+        body.dark-mode select {
+            background: rgba(8, 7, 18, 0.65);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        select option {
+            background: #121026;
+            color: #F4F6FF;
+        }
+
+        body:not(.dark-mode) select option {
+            background: #FFFFFF;
+            color: #1E1B4B;
+        }
+
+        input:focus, select:focus {
+            border-color: #8E87FF;
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.18);
+        }
+
+        input.input-invalid {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
+        }
+
+        input.input-valid {
+            border-color: var(--success);
+        }
+
+        .password-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-wrapper input {
+            padding-right: 42px;
+        }
+
+        .toggle-pass-btn {
+            position: absolute;
+            right: 10px;
+            background: none;
+            border: none;
+            color: var(--text);
+            opacity: 0.7;
+            cursor: pointer;
+            padding: 4px 6px;
+            font-size: 14px;
+        }
+
+        .toggle-pass-btn:hover {
+            opacity: 1;
+            color: #8E87FF;
+        }
+
+        .strength-box {
+            margin-top: 8px;
+        }
+
+        .strength-track {
+            height: 6px;
+            width: 100%;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+
+        body:not(.dark-mode) .strength-track {
+            background: var(--border-color);
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            transition: width 0.25s ease, background-color 0.25s ease;
+        }
+
+        .strength-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 700;
+            opacity: 0.85;
+        }
+
+        .policy-checklist {
+            list-style: none;
+            margin-top: 8px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px 10px;
+            font-size: 11.5px;
+        }
+
+        .policy-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            opacity: 0.72;
+            transition: color 0.2s ease, opacity 0.2s ease;
+        }
+
+        .policy-item.ok {
+            color: #34D399;
+            opacity: 1;
+            font-weight: 600;
+        }
+
+        body:not(.dark-mode) .policy-item.ok {
+            color: var(--success);
+        }
+
+        .policy-item.bad {
+            color: #F87171;
+            opacity: 0.92;
+        }
+
+        body:not(.dark-mode) .policy-item.bad {
+            color: var(--danger);
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 18px;
+            background: var(--input-bg);
+            padding: 5px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+        }
+
+        .auth-tab {
+            padding: 9px 12px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--text);
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .auth-tab.active {
+            background: linear-gradient(135deg, #6C63FF, #4E3CE8);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(108, 99, 255, 0.35);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 3, 10, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            padding: 16px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 490px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 28px;
+            border-radius: 26px;
+            border: 1px solid rgba(139, 133, 255, 0.28);
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transform: scale(0.96);
+            transition: transform 0.25s ease;
+            position: relative;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-error {
+            color: #F87171;
+            font-size: 12.5px;
+            font-weight: 600;
+            margin-top: 8px;
+            line-height: 1.45;
+            display: none;
+        }
+
+        body:not(.dark-mode) .modal-error {
+            color: var(--danger);
+        }
+
+        .field-hint {
+            font-size: 11.5px;
+            margin-top: 4px;
+            line-height: 1.35;
+            display: none;
+        }
+
+        .field-hint.warn {
+            display: block;
+            color: #FBBF24;
+            font-weight: 600;
+        }
+
+        body:not(.dark-mode) .field-hint.warn {
+            color: var(--warning);
+        }
+
+        .field-hint.err {
+            display: block;
+            color: #F87171;
+            font-weight: 600;
+        }
+
+        body:not(.dark-mode) .field-hint.err {
+            color: var(--danger);
+        }
+
+        .account-status {
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 10px;
+            line-height: 1.45;
+            display: none;
+        }
+
+        .account-status.error { color: #F87171; display: block; }
+        .account-status.success { color: #34D399; display: block; }
+
+        body:not(.dark-mode) .account-status.error { color: var(--danger); }
+        body:not(.dark-mode) .account-status.success { color: var(--success); }
+
+        .admin-alert-banner {
+            background: rgba(108, 99, 255, 0.14);
+            border: 1px solid rgba(139, 133, 255, 0.35);
+            color: var(--text);
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            display: none;
+        }
+
+        .sync-toast {
+            position: fixed;
+            top: 84px;
+            right: 24px;
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 28px;
+            font-weight: 700;
+            font-size: 13px;
+            box-shadow: 0 12px 28px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transform: translateY(-40px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .sync-toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .lang-btn-group {
+            display: flex;
+            gap: 5px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        body.dark-mode .lang-btn:hover {
+            border-color: rgba(139, 133, 255, 0.45);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, #6C63FF, #4E3CE8);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(108, 99, 255, 0.35);
+        }
+
+        @media (max-width: 768px) {
+            .site-header { padding: 12px 16px; }
+            .nav-menu { gap: 12px; }
+            .nav-menu a { font-size: 13px; }
+            .card { padding: 18px; border-radius: 20px; }
+            .modal-card { padding: 22px 18px; }
+            .policy-checklist { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-sphere-1" aria-hidden="true"></div>
+    <div class="glow-sphere-2" aria-hidden="true"></div>
+
+    <div id="syncToast" class="sync-toast" role="status" aria-live="polite">
+        <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+        <span id="syncToastText" data-i18n="syncText">Деректер нақты уақытта жаңартылды!</span>
+    </div>
+
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Primary Navigation">
+            <a href="index.html" class="logo" aria-label="UniHub">
+                <div class="logo-icon" aria-hidden="true">U</div>
+                <span>UniHub</span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active" data-i18n="navHome"><i class="fa-solid fa-house" aria-hidden="true"></i> Басты Басқару</a></li>
+                <li><a href="materials.html" onclick="checkAuthGuard(event)" data-i18n="navMaterials"><i class="fa-solid fa-book" aria-hidden="true"></i> Материалдар</a></li>
+                <li><a href="food.html" onclick="checkAuthGuard(event)" data-i18n="navFood"><i class="fa-solid fa-utensils" aria-hidden="true"></i> Тамақтану</a></li>
+                <li><a href="events.html" onclick="checkAuthGuard(event)" data-i18n="navEvents"><i class="fa-solid fa-calendar" aria-hidden="true"></i> Іс-шаралар</a></li>
+                <li><a href="contact.html" data-i18n="contact"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Байланыс</a></li>
+            </ul>
+
+            <div class="header-actions">
+                <div class="lang-btn-group" role="group" aria-label="Language Switcher">
+                    <button onclick="setLanguage('kk')" id="langKK" class="lang-btn active" type="button">QAZ</button>
+                    <button onclick="setLanguage('ru')" id="langRU" class="lang-btn" type="button">RUS</button>
+                    <button onclick="setLanguage('en')" id="langEN" class="lang-btn" type="button">ENG</button>
+                </div>
+
+                <button id="themeToggle" class="btn btn-secondary" style="padding: 8px 14px;" type="button">
+                    <i id="themeIcon" class="fa-solid fa-moon" aria-hidden="true"></i>
+                    <span id="themeLabel" data-i18n="themeNight">Түн</span>
+                </button>
+
+                <div id="authHeaderControl"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-container">
+
+        <!-- GUEST HERO -->
+        <section id="guestHero" class="card hero-card" style="text-align: center; padding: 48px 22px;">
+            <h1 data-i18n="guestHeroTitle" style="font-size: clamp(24px, 4vw, 34px); font-weight: 800; margin-bottom: 14px; letter-spacing: -0.02em;">UniHub Әлемдік Академиялық Платформасына Қош Келдіңіз!</h1>
+            <p data-i18n="guestHeroSub" style="font-size: 15px; opacity: 0.85; max-width: 700px; margin: 0 auto 24px auto;">Жүйедегі сабақ кестелерін, электронды журналды және бағаларды көру үшін жүйеге тіркеліңіз немесе кіріңіз.</p>
+            <button onclick="openAuthModal('register')" class="btn btn-primary" style="padding: 13px 28px; font-size: 15px;" type="button">
+                <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+                <span data-i18n="loginBtn">Тіркелу / Кіру</span>
+            </button>
+        </section>
+
+        <!-- AUTH HERO -->
+        <section id="authHero" class="card hero-card" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+                <div>
+                    <h1 id="welcomeTitle" style="font-size: clamp(22px, 3.5vw, 28px); font-weight: 800; letter-spacing: -0.02em;">Қош келдіңіз!</h1>
+                    <p id="welcomeSub" style="font-size: 15px; opacity: 0.8; margin-top: 6px;" data-i18n="welcomeSubText">Жүйеге сәтті кірдіңіз.</p>
+                </div>
+                <div id="activeRoleBadge"></div>
+            </div>
+
+            <div class="quick-access-grid">
+                <a href="materials.html" id="quickMatLink" class="access-card">
+                    <div class="access-icon" aria-hidden="true">📚</div>
+                    <h3 data-i18n="navMaterials">Материалдар</h3>
+                    <p style="font-size: 13px; opacity: 0.75; margin-top: 5px;" data-i18n="cardMatDesc">Дәрістер мен зертханалық жұмыстар</p>
+                </a>
+                <a href="food.html" id="quickFoodLink" class="access-card">
+                    <div class="access-icon" aria-hidden="true">🍔</div>
+                    <h3 data-i18n="navFood">Тамақтану</h3>
+                    <p style="font-size: 13px; opacity: 0.75; margin-top: 5px;" data-i18n="cardFoodDesc">Кампус асханалары мен кофейнялар</p>
+                </a>
+                <a href="events.html" id="quickEventsLink" class="access-card">
+                    <div class="access-icon" aria-hidden="true">📅</div>
+                    <h3 data-i18n="navEvents">Іс-шаралар</h3>
+                    <p style="font-size: 13px; opacity: 0.75; margin-top: 5px;" data-i18n="cardEventDesc">IT Fest және университет шаралары</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- ACCOUNT CREDENTIALS SETTINGS -->
+        <section id="accountSettingsCard" class="card" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+                <div>
+                    <h2 style="font-size: 20px; font-weight: 800;"><i class="fa-solid fa-key" style="color: #8E87FF;" aria-hidden="true"></i> <span data-i18n="credTitle">Логин және Құпия Сөзді Өзгерту</span></h2>
+                    <p style="font-size: 13px; opacity: 0.8; margin-top: 4px;" data-i18n="credSub">Аккаунтыңыздың логинін (Email) және қауіпсіз жаңа құпия сөзін жаңартыңыз</p>
+                </div>
+                <span id="currentLoginPreview" style="font-size: 13px; font-weight: 700; opacity: 0.82;"></span>
+            </div>
+
+            <form id="credentialsForm" onsubmit="handleUpdateCredentials(event)" novalidate style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; align-items: start;">
+                <div>
+                    <label for="newLoginEmail" style="font-size: 12px; font-weight: 700; display: block; margin-bottom: 5px;" data-i18n="newLoginLabel">Жаңа Логин (Email)</label>
+                    <input type="email" id="newLoginEmail" oninput="onNewEmailInput()" required>
+                    <div id="newEmailHint" class="field-hint"></div>
+                </div>
+                <div>
+                    <label for="newPasswordInput" style="font-size: 12px; font-weight: 700; display: block; margin-bottom: 5px;" data-i18n="newPassLabel">Жаңа Құпия Сөз</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="newPasswordInput" placeholder="MyPass@2026" oninput="renderPasswordMeter('newPasswordInput', 'newPassBar', 'newPassLevel')" required>
+                        <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility('newPasswordInput', this)" aria-label="Toggle password">
+                            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="strength-box">
+                        <div class="strength-track"><div id="newPassBar" class="strength-fill"></div></div>
+                        <div class="strength-meta">
+                            <span data-i18n="strengthLabel">Күрделілігі:</span>
+                            <span id="newPassLevel">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="padding-top: 21px;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 11px 18px;">
+                        <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
+                        <span data-i18n="btnSaveCred">Сақтау</span>
+                    </button>
+                </div>
+            </form>
+            <div id="credentialsStatus" class="account-status" role="status"></div>
+        </section>
+
+        <!-- VIEW 1: ADMIN -->
+        <section id="adminView" class="card" style="display: none;">
+            <div style="margin-bottom: 20px;">
+                <h2 style="font-size: 22px; font-weight: 800; color: #F87171;"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> <span data-i18n="adminPanelTitle">Администратор Панелі</span></h2>
+                <p style="font-size: 13px; opacity: 0.8; margin-top: 4px;" data-i18n="adminPanelSub">Сайтқа тіркелген барлық пайдаланушылар мен олардың рөлдерін, логиндерін және құпия сөздерін басқару</p>
+            </div>
+
+            <div id="adminCredAlert" class="admin-alert-banner" role="status"></div>
+            <div id="adminManageStatus" class="account-status" style="margin-bottom: 14px;" role="status"></div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 15px; margin-bottom: 24px;">
+                <div class="stat-tile">
+                    <div style="font-size: 12px; opacity: 0.75;" data-i18n="statTotal">Жалпы Тіркелгендер</div>
+                    <div id="statTotalUsers" style="font-size: 26px; font-weight: 800; color: #8E87FF;">0</div>
+                </div>
+                <div class="stat-tile">
+                    <div style="font-size: 12px; opacity: 0.75;" data-i18n="statStudents">Студенттер Саны</div>
+                    <div id="statTotalStudents" style="font-size: 26px; font-weight: 800; color: #34D399;">0</div>
+                </div>
+                <div class="stat-tile">
+                    <div style="font-size: 12px; opacity: 0.75;" data-i18n="statTeachers">Мұғалімдер Саны</div>
+                    <div id="statTotalTeachers" style="font-size: 26px; font-weight: 800; color: #FBBF24;">0</div>
+                </div>
+                <div class="stat-tile">
+                    <div style="font-size: 12px; opacity: 0.75;" data-i18n="statAdmins">Админдер Саны</div>
+                    <div id="statTotalAdmins" style="font-size: 26px; font-weight: 800; color: #F87171;">0</div>
+                </div>
+            </div>
+
+            <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 10px;" data-i18n="userListTitle">Тіркелген Пайдаланушылар Тізімі:</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th data-i18n="thName">Аты-жөні</th>
+                            <th data-i18n="thEmail">Логин (Email)</th>
+                            <th data-i18n="thAdminNewPass">Құпия Сөз</th>
+                            <th data-i18n="thRole">Ағымдағы Рөлі</th>
+                            <th data-i18n="thDate">Тіркелген Күні</th>
+                            <th data-i18n="thAction">Басқару</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminUsersTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- VIEW 2: TEACHER -->
+        <section id="teacherView" class="card" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
+                <div>
+                    <h2 style="font-size: 22px; font-weight: 800; color: #FBBF24;"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> <span data-i18n="teacherPanelTitle">Оқытушы Журналы</span></h2>
+                    <p style="font-size: 13px; opacity: 0.8; margin-top: 4px;" data-i18n="teacherPanelSub">Студенттерге баға қою, өзгерту және сабақ қорытындылау</p>
+                </div>
+                <span class="role-badge badge-teacher"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> <span data-i18n="editMode">Өңдеу Режимі Белсенді</span></span>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th data-i18n="thStudentName">Студент Аты-Жөні</th>
+                            <th data-i18n="thSubject">Пән Атауы</th>
+                            <th data-i18n="thM1">1-Модуль (0-100)</th>
+                            <th data-i18n="thM2">2-Модуль (0-100)</th>
+                            <th data-i18n="thExam">Емтихан Баллы</th>
+                            <th data-i18n="thTotal">Қорытынды (GPA)</th>
+                            <th data-i18n="thSave">Жаңарту</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacherGradesTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- VIEW 3: STUDENT -->
+        <section id="studentView" style="display: none;">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 12px;">
+                    <div>
+                        <h2 style="font-size: 22px; font-weight: 800; color: #34D399;"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-i18n="studentGradesTitle">Менің Күнделікті Бағаларым</span></h2>
+                        <p style="font-size: 13px; opacity: 0.8; margin-top: 4px;" data-i18n="studentGradesSub">Мұғалімдер қойған бағалар реалды уақытта осында көрінеді</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <span style="font-size: 12px; opacity: 0.75;" data-i18n="currentGpaLabel">Ағымдағы Семестрлік GPA:</span>
+                        <div id="studentGpaDisplay" style="font-size: 24px; font-weight: 800; color: #8E87FF;">4.00</div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th data-i18n="thSubject">Пән Атауы</th>
+                                <th data-i18n="thTeacher">Оқытушы</th>
+                                <th data-i18n="thM1">1-Модуль</th>
+                                <th data-i18n="thM2">2-Модуль</th>
+                                <th data-i18n="thExam">Емтихан</th>
+                                <th data-i18n="thLetter">Әріптік Баға</th>
+                                <th data-i18n="thGpa">GPA Барлығы</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentGradesTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 14px;"><i class="fa-solid fa-calendar-days" style="color: #8E87FF;" aria-hidden="true"></i> <span data-i18n="scheduleTitle">Апталық Сабақ Кестесі</span></h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th data-i18n="schTime">Уақыты</th>
+                                <th data-i18n="schMon">Дүйсенбі</th>
+                                <th data-i18n="schTue">Сейсенбі</th>
+                                <th data-i18n="schWed">Сәрсенбі</th>
+                                <th data-i18n="schThu">Бейсенбі</th>
+                                <th data-i18n="schFri">Жұма</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- AUTH MODAL -->
+    <div id="authModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <button id="closeModalBtn" onclick="closeAuthModal()" type="button" aria-label="Close" style="position: absolute; top: 18px; right: 18px; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text);">&times;</button>
+
+            <div class="auth-tabs" role="tablist">
+                <button id="tabRegister" onclick="switchAuthMode('register')" class="auth-tab active" type="button" data-i18n="tabRegister">Тіркелу</button>
+                <button id="tabLogin" onclick="switchAuthMode('login')" class="auth-tab" type="button" data-i18n="tabLogin">Кіру</button>
+            </div>
+
+            <h2 id="modalTitle" style="font-size: 22px; font-weight: 800; color: #8E87FF; margin-bottom: 4px;" data-i18n="modalTitle">UniHub Жүйесіне Тіркелу</h2>
+            <p id="modalSubText" style="font-size: 12.5px; opacity: 0.78; margin-bottom: 16px;" data-i18n="modalSub">Аты-жөніңізді, логиніңізді, рөліңізді және қауіпсіз құпия сөзіңізді енгізіңіз</p>
+
+            <form id="authForm" onsubmit="handleAuthSubmit(event)" novalidate style="display: flex; flex-direction: column; gap: 12px;">
+                <div id="nameFieldGroup">
+                    <label for="regName" style="font-size: 12px; font-weight: 700;" data-i18n="labelName">Аты-жөні</label>
+                    <input type="text" id="regName" placeholder="Толық аты-жөніңіз" oninput="onAuthFieldInput()" required style="margin-top: 4px;">
+                </div>
+
+                <div>
+                    <label for="regEmail" style="font-size: 12px; font-weight: 700;" data-i18n="labelEmail">Логин (Email)</label>
+                    <input type="email" id="regEmail" placeholder="student@unihub.kz" oninput="onAuthFieldInput()" required style="margin-top: 4px;">
+                    <div id="regEmailHint" class="field-hint"></div>
+                </div>
+
+                <div>
+                    <label for="regRole" style="font-size: 12px; font-weight: 700;" data-i18n="labelRole">Жүйедегі Рөліңіз</label>
+                    <select id="regRole" required style="margin-top: 4px;">
+                        <option value="student" data-i18n="optStudent">🎓 Студент</option>
+                        <option value="teacher" data-i18n="optTeacher">👨‍🏫 Мұғалім</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="regPass" style="font-size: 12px; font-weight: 700;" data-i18n="labelPass">Құпия Сөз (Пароль)</label>
+                    <div class="password-wrapper" style="margin-top: 4px;">
+                        <input type="password" id="regPass" placeholder="MyPass@2026" oninput="onAuthFieldInput()" required>
+                        <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility('regPass', this)" aria-label="Toggle password">
+                            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <div id="regSecurityBox">
+                        <div class="strength-box">
+                            <div class="strength-track"><div id="regPassBar" class="strength-fill"></div></div>
+                            <div class="strength-meta">
+                                <span data-i18n="strengthLabel">Күрделілігі:</span>
+                                <span id="regPassLevel">—</span>
+                            </div>
+                        </div>
+
+                        <ul class="policy-checklist" aria-label="Password requirements">
+                            <li id="chkLen" class="policy-item"><i class="fa-regular fa-circle"></i> <span data-i18n="polLen">8+ таңба (бос орынсыз)</span></li>
+                            <li id="chkUpper" class="policy-item"><i class="fa-regular fa-circle"></i> <span data-i18n="polUpper">1 бас әріп (A-Z / А-Я)</span></li>
+                            <li id="chkLower" class="policy-item"><i class="fa-regular fa-circle"></i> <span data-i18n="polLower">1 кіші әріп (a-z / а-я)</span></li>
+                            <li id="chkDigit" class="policy-item"><i class="fa-regular fa-circle"></i> <span data-i18n="polDigit">1 сан (0-9)</span></li>
+                            <li id="chkSpecial" class="policy-item" style="grid-column: 1 / -1;"><i class="fa-regular fa-circle"></i> <span data-i18n="polSpecial">1 арнайы таңба (!@#$%^&*_+-?)</span></li>
+                        </ul>
+                    </div>
+
+                    <div id="authErrorMsg" class="modal-error"></div>
+                </div>
+
+                <button type="submit" id="authSubmitBtn" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 12px; margin-top: 4px;">
+                    <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+                    <span data-i18n="btnSubmitReg">Тіркелу</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 36px 20px; border-top: 1px solid var(--border-color); opacity: 0.72; font-size: 13px; margin-top: 40px;" data-i18n="footerText">
+        © 2026 UniHub Academic LMS Platform. Барлық құқықтар қорғалған.
+    </footer>
+
+    <script>
+        const seoMeta = {
+            kk: {
+                title: "UniHub — Әлемдік Академиялық Платформа | LMS",
+                desc: "UniHub — студенттерге, оқытушыларға және әкімшілерге арналған академиялық басқару жүйесі: сабақ кестесі, электронды журнал, GPA және оқу материалдары."
+            },
+            ru: {
+                title: "UniHub — Академическая Платформа LMS",
+                desc: "UniHub — платформа управления обучением для студентов, преподавателей и администраторов: расписание, журнал оценок, GPA и учебные материалы."
+            },
+            en: {
+                title: "UniHub — Global Academic LMS Platform",
+                desc: "UniHub — academic management platform for students, teachers, and administrators: class schedules, gradebook, GPA, and course materials."
+            }
+        };
+
+        const translations = {
+            kk: {
+                syncText: "Деректер нақты уақытта жаңартылды!",
+                navHome: "Басты Басқару", navMaterials: "Материалдар", navFood: "Тамақтану", navEvents: "Іс-шаралар", contact: "Байланыс",
+                themeNight: "Түн", themeDay: "Күн",
+                guestHeroTitle: "UniHub Әлемдік Академиялық Платформасына Қош Келдіңіз!",
+                guestHeroSub: "Жүйедегі сабақ кестелерін, электронды журналды және бағаларды көру үшін жүйеге тіркеліңіз немесе кіріңіз.",
+                cardMatDesc: "Дәрістер мен зертханалық жұмыстар", cardFoodDesc: "Кампус асханалары мен кофейнялар", cardEventDesc: "IT Fest және университет шаралары",
+                credTitle: "Логин және Құпия Сөзді Өзгерту",
+                credSub: "Аккаунтыңыздың логинін (Email) және қауіпсіз жаңа құпия сөзін жаңартыңыз",
+                newLoginLabel: "Жаңа Логин (Email)", newPassLabel: "Жаңа Құпия Сөз", btnSaveCred: "Сақтау",
+                currentLoginLabel: "Ағымдағы логин:",
+                errCredDuplicate: "Бұл логин (Email) басқа аккаунтқа тиесілі!",
+                msgCredUpdated: "Логин мен құпия сөз сәтті өзгертілді! Админ жаңа логинді көрді.",
+                adminCredChangeNotice: "Жаңартылған логин: {name} ({role}) — жаңа логині: {newEmail}",
+                adminPanelTitle: "Администратор Панелі",
+                adminPanelSub: "Сайтқа тіркелген барлық пайдаланушылар мен олардың рөлдерін, логиндерін және құпия сөздерін басқару",
+                thAdminNewPass: "Құпия Сөз",
+                adminUpdateBtn: "Сақтау",
+                adminUserUpdated: "{name} пайдаланушысының логині мен құпия сөзі жаңартылды!",
+                statTotal: "Жалпы Тіркелгендер", statStudents: "Студенттер Саны", statTeachers: "Мұғалімдер Саны", statAdmins: "Админдер Саны",
+                userListTitle: "Тіркелген Пайдаланушылар Тізімі:",
+                thName: "Аты-жөні", thEmail: "Логин (Email)", thRole: "Ағымдағы Рөлі", thDate: "Тіркелген Күні", thAction: "Басқару",
+                teacherPanelTitle: "Оқытушы Журналы", teacherPanelSub: "Студенттерге баға қою, өзгерту және сабақ қорытындылау",
+                editMode: "Өңдеу Режимі Белсенді",
+                thStudentName: "Студент Аты-Жөні", thSubject: "Пән Атауы", thM1: "1-Модуль (0-100)", thM2: "2-Модуль (0-100)", thExam: "Емтихан Баллы", thTotal: "Қорытынды (GPA)", thSave: "Жаңарту",
+                studentGradesTitle: "Менің Күнделікті Бағаларым", studentGradesSub: "Мұғалімдер қойған бағалар реалды уақытта осында көрінеді",
+                currentGpaLabel: "Ағымдағы Семестрлік GPA:",
+                thTeacher: "Оқытушы", thLetter: "Әріптік Баға", thGpa: "GPA Барлығы",
+                scheduleTitle: "Апталық Сабақ Кестесі",
+                schTime: "Уақыты", schMon: "Дүйсенбі", schTue: "Сейсенбі", schWed: "Сәрсенбі", schThu: "Бейсенбі", schFri: "Жұма",
+                tabRegister: "Тіркелу", tabLogin: "Кіру",
+                modalTitle: "UniHub Жүйесіне Тіркелу", modalLoginTitle: "UniHub Жүйесіне Кіру",
+                modalSub: "Аты-жөніңізді, логиніңізді, рөліңізді және қауіпсіз құпия сөзіңізді енгізіңіз",
+                modalLoginSub: "Аты-жөніңізді, логиніңізді, тіркелген рөліңізді және құпия сөзіңізді енгізіңіз",
+                labelName: "Аты-жөні", labelEmail: "Логин (Email)", labelRole: "Жүйедегі Рөліңіз", labelPass: "Құпия Сөз (Пароль)",
+                optStudent: "🎓 Студент", optTeacher: "👨‍🏫 Мұғалім",
+                btnSubmitReg: "Тіркелу", btnSubmitLogin: "Кіру",
+                footerText: "© 2026 UniHub Academic LMS Platform. Барлық құқықтар қорғалған.",
+                loginBtn: "Тіркелу / Кіру", signInShort: "Кіру", logoutBtn: "Шығу", deleteBtn: "Жою", saveBtn: "Сақтау",
+                welcomeTemplate: "Қош келдіңіз, {name}!",
+                welcomeSubText: "Жүйеге сәтті кірдіңіз.",
+                alertGuard: "Бұл бөлімді көру үшін алдымен жүйеге тіркеліп немесе кіруіңіз керек!",
+                errFillAll: "Барлық міндетті өрістерді толтырыңыз.",
+                errNameShort: "Аты-жөніңіз кемінде 2 таңбадан тұруы керек.",
+                errEmailInvalid: "Логин (Email) форматы қате! Мысалы: student@unihub.kz",
+                errEmailSpace: "Логинде бос орын болмауы керек!",
+                hintDomainTypo: "Доменде қате болуы мүмкін. {suggestion} мекенжайын меңзедіңіз бе?",
+                strengthLabel: "Күрделілігі:",
+                strWeak: "Әлсіз", strMedium: "Орташа", strStrong: "Күшті",
+                polLen: "8+ таңба (бос орынсыз)",
+                polUpper: "1 бас әріп (A-Z / А-Я)",
+                polLower: "1 кіші әріп (a-z / а-я)",
+                polDigit: "1 сан (0-9)",
+                polSpecial: "1 арнайы таңба (!@#$%^&*_+-?)",
+                errPassSpace: "Құпия сөзде бос орын болмауы керек.",
+                errPassLen: "Құпия сөз кемінде 8 таңбадан тұруы тиіс.",
+                errPassUpper: "Құпия сөзге кемінде 1 бас әріп қосыңыз.",
+                errPassLower: "Құпия сөзге кемінде 1 кіші әріп қосыңыз.",
+                errPassDigit: "Құпия сөзге кемінде 1 сан (0-9) қосыңыз.",
+                errPassSpecial: "Құпия сөзге кемінде 1 арнайы таңба (!@#$%^&*_+-?) қосыңыз.",
+                errPassWeakCommon: "Бұл құпия сөз өте қарапайым. Күрделірек пароль ойлап табыңыз.",
+                errPassSameAsLogin: "Құпия сөз логинмен немесе аты-жөнмен бірдей болмауы керек.",
+                errAlreadyRegistered: "Бұл логинмен аккаунт тіркелген! Қайта тіркелуге болмайды — «Кіру» бөлімін пайдаланыңыз.",
+                errAccountNotFound: "Мұндай деректермен аккаунт табылмады. Алдымен тіркеліңіз.",
+                errNameMismatch: "Енгізілген Аты-жөні тіркелген аккаунтқа сәйкес келмейді!",
+                errWrongPassword: "Құпия сөз (пароль) қате!",
+                errTooManyAttempts: "Қате талпыныстар көп! {sec} секундтан кейін қайта көріңіз.",
+                errRoleMismatch: "Бұл аккаунт «{actualRole}» ретінде тіркелген. Басқа рөлмен кіруге болмайды!",
+                errAdminReserved: "Әкімші деректері қате! Аты-жөні, логин және парольді тексеріңіз.",
+                roleStudent: "Студент", roleTeacher: "Мұғалім", roleAdmin: "Администратор",
+                roomPrefix: "Аудитория", labPrefix: "Лаборатория", closeModalLabel: "Терезені жабу"
+            },
+            ru: {
+                syncText: "Данные успешно обновлены в реальном времени!",
+                navHome: "Управление", navMaterials: "Материалы", navFood: "Питание", navEvents: "События", contact: "Контакты",
+                themeNight: "Ночь", themeDay: "День",
+                guestHeroTitle: "Добро пожаловать на академическую платформу UniHub!",
+                guestHeroSub: "Пожалуйста, зарегистрируйтесь или войдите в систему, чтобы просматривать расписание, журнал и оценки.",
+                cardMatDesc: "Лекции и лабораторные работы", cardFoodDesc: "Столовые и кофейни кампуса", cardEventDesc: "IT Fest и университетские мероприятия",
+                credTitle: "Изменение Логина и Пароля",
+                credSub: "Обновите логин (Email) и надежный новый пароль вашего аккаунта",
+                newLoginLabel: "Новый Логин (Email)", newPassLabel: "Новый Пароль", btnSaveCred: "Сохранить",
+                currentLoginLabel: "Текущий логин:",
+                errCredDuplicate: "Этот логин (Email) уже используется другим аккаунтом!",
+                msgCredUpdated: "Логин и пароль успешно обновлены! Админ видит новый логин.",
+                adminCredChangeNotice: "Обновленный логин: {name} ({role}) — новый логин: {newEmail}",
+                adminPanelTitle: "Панель Администратора",
+                adminPanelSub: "Управление всеми зарегистрированными пользователями, их ролями, логинами и паролями",
+                thAdminNewPass: "Пароль",
+                adminUpdateBtn: "Сохранить",
+                adminUserUpdated: "Логин и пароль пользователя {name} обновлены!",
+                statTotal: "Всего пользователей", statStudents: "Студентов", statTeachers: "Преподавателей", statAdmins: "Админов",
+                userListTitle: "Список зарегистрированных пользователей:",
+                thName: "ФИО", thEmail: "Логин (Email)", thRole: "Роль", thDate: "Дата регистрации", thAction: "Действие",
+                teacherPanelTitle: "Журнал Преподавателя", teacherPanelSub: "Выставление и редактирование оценок студентов",
+                editMode: "Режим Редактирования Активен",
+                thStudentName: "ФИО Студента", thSubject: "Предмет", thM1: "1-Модуль (0-100)", thM2: "2-Модуль (0-100)", thExam: "Экзамен", thTotal: "Итог (GPA)", thSave: "Сохранить",
+                studentGradesTitle: "Мои Оценки и Успеваемость", studentGradesSub: "Оценки преподавателей отображаются здесь в реальном времени",
+                currentGpaLabel: "Текущий Семестровый GPA:",
+                thTeacher: "Преподаватель", thLetter: "Буквенная оценка", thGpa: "Всего GPA",
+                scheduleTitle: "Расписание Занятий",
+                schTime: "Время", schMon: "Понедельник", schTue: "Вторник", schWed: "Среда", schThu: "Четверг", schFri: "Пятница",
+                tabRegister: "Регистрация", tabLogin: "Вход",
+                modalTitle: "Регистрация в UniHub", modalLoginTitle: "Вход в UniHub",
+                modalSub: "Введите ФИО, логин, роль и надежный пароль",
+                modalLoginSub: "Введите ФИО, логин, зарегистрированную роль и пароль",
+                labelName: "ФИО", labelEmail: "Логин (Email)", labelRole: "Ваша роль", labelPass: "Пароль",
+                optStudent: "🎓 Студент", optTeacher: "👨‍🏫 Преподаватель",
+                btnSubmitReg: "Зарегистрироваться", btnSubmitLogin: "Войти",
+                footerText: "© 2026 UniHub Academic LMS Platform. Все права защищены.",
+                loginBtn: "Регистрация / Вход", signInShort: "Войти", logoutBtn: "Выйти", deleteBtn: "Удалить", saveBtn: "Сохранить",
+                welcomeTemplate: "Добро пожаловать, {name}!",
+                welcomeSubText: "Вы успешно вошли в систему.",
+                alertGuard: "Пожалуйста, зарегистрируйтесь или войдите в систему, чтобы получить доступ к этому разделу!",
+                errFillAll: "Пожалуйста, заполните все обязательные поля.",
+                errNameShort: "ФИО должно содержать не менее 2 символов.",
+                errEmailInvalid: "Неверный формат логина (Email)! Например: student@unihub.kz",
+                errEmailSpace: "В логине не должно быть пробелов!",
+                hintDomainTypo: "Возможна опечатка в домене. Вы имели в виду {suggestion}?",
+                strengthLabel: "Надежность:",
+                strWeak: "Слабый", strMedium: "Средний", strStrong: "Надежный",
+                polLen: "8+ символов (без пробелов)",
+                polUpper: "1 заглавная (A-Z / А-Я)",
+                polLower: "1 строчная (a-z / а-я)",
+                polDigit: "1 цифра (0-9)",
+                polSpecial: "1 спецсимвол (!@#$%^&*_+-?)",
+                errPassSpace: "Пароль не должен содержать пробелы.",
+                errPassLen: "Пароль должен быть не менее 8 символов.",
+                errPassUpper: "Добавьте хотя бы 1 заглавную букву.",
+                errPassLower: "Добавьте хотя бы 1 строчную букву.",
+                errPassDigit: "Добавьте хотя бы 1 цифру (0-9).",
+                errPassSpecial: "Добавьте хотя бы 1 специальный символ (!@#$%^&*_+-?).",
+                errPassWeakCommon: "Этот пароль слишком простой. Придумайте более надежный пароль.",
+                errPassSameAsLogin: "Пароль не должен совпадать с логином или именем.",
+                errAlreadyRegistered: "Аккаунт с таким логином уже зарегистрирован! Повторная регистрация запрещена — перейдите во вкладку «Вход».",
+                errAccountNotFound: "Аккаунт с такими данными не найден. Сначала зарегистрируйтесь.",
+                errNameMismatch: "Введенное ФИО не совпадает с зарегистрированным аккаунтом!",
+                errWrongPassword: "Неверный пароль!",
+                errTooManyAttempts: "Слишком много неудачных попыток! Повторите через {sec} сек.",
+                errRoleMismatch: "Этот аккаунт зарегистрирован как «{actualRole}». Вход под другой ролью запрещен!",
+                errAdminReserved: "Данные администратора неверны! Проверьте ФИО, логин и пароль.",
+                roleStudent: "Студент", roleTeacher: "Преподаватель", roleAdmin: "Администратор",
+                roomPrefix: "Аудитория", labPrefix: "Лаборатория", closeModalLabel: "Закрыть окно"
+            },
+            en: {
+                syncText: "Data synchronized successfully in real-time!",
+                navHome: "Dashboard", navMaterials: "Materials", navFood: "Food", navEvents: "Events", contact: "Contact",
+                themeNight: "Dark", themeDay: "Light",
+                guestHeroTitle: "Welcome to UniHub Global Academic Platform!",
+                guestHeroSub: "Please register or log in to view schedules, electronic gradebooks, and student performance.",
+                cardMatDesc: "Lectures and laboratory works", cardFoodDesc: "Campus cafeterias and coffee shops", cardEventDesc: "IT Fest and university events",
+                credTitle: "Change Login & Password",
+                credSub: "Update your account login (Email) and a strong new password",
+                newLoginLabel: "New Login (Email)", newPassLabel: "New Password", btnSaveCred: "Save",
+                currentLoginLabel: "Current login:",
+                errCredDuplicate: "This login (Email) already belongs to another account!",
+                msgCredUpdated: "Login and password updated successfully! Admin sees the new login.",
+                adminCredChangeNotice: "Updated login: {name} ({role}) — new login: {newEmail}",
+                adminPanelTitle: "Administrator Panel",
+                adminPanelSub: "Manage all registered users, their roles, logins, and passwords",
+                thAdminNewPass: "Password",
+                adminUpdateBtn: "Save",
+                adminUserUpdated: "Login and password updated for {name}!",
+                statTotal: "Total Users", statStudents: "Students", statTeachers: "Teachers", statAdmins: "Admins",
+                userListTitle: "Registered Users List:",
+                thName: "Full Name", thEmail: "Login (Email)", thRole: "Current Role", thDate: "Registration Date", thAction: "Action",
+                teacherPanelTitle: "Teacher Gradebook", teacherPanelSub: "Input and update student grades in real-time",
+                editMode: "Editing Mode Active",
+                thStudentName: "Student Name", thSubject: "Subject", thM1: "Module 1 (0-100)", thM2: "Module 2 (0-100)", thExam: "Exam Score", thTotal: "Total (GPA)", thSave: "Update",
+                studentGradesTitle: "My Academic Grades", studentGradesSub: "Grades submitted by teachers appear here instantly",
+                currentGpaLabel: "Current Semester GPA:",
+                thTeacher: "Teacher", thLetter: "Letter Grade", thGpa: "Total GPA",
+                scheduleTitle: "Weekly Class Schedule",
+                schTime: "Time", schMon: "Monday", schTue: "Tuesday", schWed: "Wednesday", schThu: "Thursday", schFri: "Friday",
+                tabRegister: "Register", tabLogin: "Login",
+                modalTitle: "UniHub Registration", modalLoginTitle: "UniHub Login",
+                modalSub: "Enter your Full Name, login, role, and a strong password",
+                modalLoginSub: "Enter your Full Name, login, registered role, and password",
+                labelName: "Full Name", labelEmail: "Login (Email)", labelRole: "Your Role", labelPass: "Password",
+                optStudent: "🎓 Student", optTeacher: "👨‍🏫 Teacher",
+                btnSubmitReg: "Register", btnSubmitLogin: "Login",
+                footerText: "© 2026 UniHub Academic LMS Platform. All rights reserved.",
+                loginBtn: "Register / Login", signInShort: "Login", logoutBtn: "Logout", deleteBtn: "Delete", saveBtn: "Save",
+                welcomeTemplate: "Welcome, {name}!",
+                welcomeSubText: "You have successfully logged in.",
+                alertGuard: "You must register or log in first to access this section!",
+                errFillAll: "Please fill in all required fields.",
+                errNameShort: "Full Name must be at least 2 characters long.",
+                errEmailInvalid: "Invalid login (Email) format! Example: student@unihub.kz",
+                errEmailSpace: "Login cannot contain spaces!",
+                hintDomainTypo: "Possible domain typo. Did you mean {suggestion}?",
+                strengthLabel: "Strength:",
+                strWeak: "Weak", strMedium: "Medium", strStrong: "Strong",
+                polLen: "8+ chars (no spaces)",
+                polUpper: "1 uppercase (A-Z / А-Я)",
+                polLower: "1 lowercase (a-z / а-я)",
+                polDigit: "1 digit (0-9)",
+                polSpecial: "1 special (!@#$%^&*_+-?)",
+                errPassSpace: "Password must not contain spaces.",
+                errPassLen: "Password must be at least 8 characters long.",
+                errPassUpper: "Add at least 1 uppercase letter.",
+                errPassLower: "Add at least 1 lowercase letter.",
+                errPassDigit: "Add at least 1 digit (0-9).",
+                errPassSpecial: "Add at least 1 special character (!@#$%^&*_+-?).",
+                errPassWeakCommon: "This password is too common. Choose a stronger password.",
+                errPassSameAsLogin: "Password must not match your login or name.",
+                errAlreadyRegistered: "An account with this login is already registered! Duplicate registration is not allowed — use the «Login» tab.",
+                errAccountNotFound: "No account found with these details. Please register first.",
+                errNameMismatch: "Entered Full Name does not match the registered account!",
+                errWrongPassword: "Incorrect password!",
+                errTooManyAttempts: "Too many failed attempts! Try again in {sec}s.",
+                errRoleMismatch: "This account is registered as «{actualRole}». Logging in under another role is not allowed!",
+                errAdminReserved: "Admin credentials are invalid! Check Full Name, login, and password.",
+                roleStudent: "Student", roleTeacher: "Teacher", roleAdmin: "Administrator",
+                roomPrefix: "Room", labPrefix: "Lab", closeModalLabel: "Close dialog"
+            }
+        };
+
+        const COMMON_WEAK_PASSWORDS = new Set([
+            "12345678", "123456789", "1234567890", "password", "password1", "password123",
+            "qwerty123", "qwertyuiop", "admin123", "admin1234", "letmein123", "welcome123",
+            "passw0rd", "abc12345", "11111111", "00000000"
+        ]);
+
+        const DOMAIN_TYPO_MAP = {
+            "gmial.com": "gmail.com",
+            "gamil.com": "gmail.com",
+            "gmai.com": "gmail.com",
+            "gnail.com": "gmail.com",
+            "yaho.com": "yahoo.com",
+            "yahooo.com": "yahoo.com",
+            "hotmal.com": "hotmail.com",
+            "outlok.com": "outlook.com",
+            "mail.ruu": "mail.ru",
+            "mial.ru": "mail.ru"
+        };
+
+        const scheduleData = [
+            {
+                time: "09:00 - 10:15",
+                mon: { kk: "Веб-бағдарламалау", ru: "Веб-программирование", en: "Web Programming", loc: "402", type: "room" },
+                tue: null,
+                wed: { kk: "Параллель Есептеулер", ru: "Параллельные вычисления", en: "Parallel Computing", loc: "305", type: "room" },
+                thu: null,
+                fri: { kk: "Блокчейн Жүйелері", ru: "Блокчейн-системы", en: "Blockchain Systems", loc: "501", type: "room" }
+            },
+            {
+                time: "10:30 - 11:45",
+                mon: null,
+                tue: { kk: "Деректер Базасы (MySQL)", ru: "Базы данных (MySQL)", en: "Databases (MySQL)", loc: "210", type: "room" },
+                wed: null,
+                thu: { kk: "Желілік Архитектура (CCNA)", ru: "Сетевая архитектура (CCNA)", en: "Network Architecture (CCNA)", loc: "108", type: "lab" },
+                fri: null
+            },
+            {
+                time: "12:00 - 13:15",
+                mon: { kk: "Киберқауіпсіздік", ru: "Кибербезопасность", en: "Cybersecurity", loc: "301", type: "room" },
+                tue: null,
+                wed: { kk: "Ай-Ти Жобаны Басқару", ru: "Управление ИТ-проектами", en: "IT Project Management", loc: "405", type: "room" },
+                thu: null,
+                fri: { kk: "Академиялық Жазылым", ru: "Академическое письмо", en: "Academic Writing", loc: "102", type: "room" }
+            }
+        ];
+
+        const SEED_USERS = [
+            { name: "Абдували Данияр", email: "daniyarkz950@gmail.com", password: "2006", role: "admin", date: "2026-10-01" },
+            { name: "Бейбіт", email: "daniyarabduvali8@gmail.com", password: "D7n!Y4r#Q9@K2x", role: "student", date: "2026-10-05" },
+            { name: "Толыбаева Гүлнар", email: "gulnar.tolybaeva@unihub.kz", password: "Gulnar2026!", role: "teacher", date: "2026-10-06" }
+        ];
+
+        let failedLoginAttempts = { count: 0, lockUntil: 0 };
+
+        function normalizeName(str = "") {
+            return String(str).trim().replace(/\s+/g, " ").toLowerCase();
+        }
+
+        function isValidAdminName(name = "") {
+            const n = normalizeName(name);
+            return n === "абдували данияр" || n === "данияр абдували" || n === "daniyar abduvali" || n === "abduvali daniyar";
+        }
+
+        function escapeHTML(str = "") {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function clampScore(val) {
+            const num = Number(val);
+            if (Number.isNaN(num)) return 0;
+            return Math.max(0, Math.min(100, Math.round(num)));
+        }
+
+        function validateEmailFormat(emailRaw = "") {
+            const t = translations[currentLang];
+            const trimmed = String(emailRaw).trim();
+
+            if (!trimmed) {
+                return { ok: false, code: "empty", message: t.errFillAll, suggestion: "" };
+            }
+            if (/\s/.test(trimmed) || /\s/.test(String(emailRaw))) {
+                return { ok: false, code: "space", message: t.errEmailSpace, suggestion: "" };
+            }
+            if (trimmed.includes("..")) {
+                return { ok: false, code: "dots", message: t.errEmailInvalid, suggestion: "" };
+            }
+            const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+            if (!emailRegex.test(trimmed)) {
+                return { ok: false, code: "format", message: t.errEmailInvalid, suggestion: "" };
+            }
+
+            const [localPart, domainPart] = trimmed.split("@");
+            const lowerDomain = domainPart.toLowerCase();
+            if (DOMAIN_TYPO_MAP[lowerDomain]) {
+                const suggested = `${localPart}@${DOMAIN_TYPO_MAP[lowerDomain]}`;
+                return {
+                    ok: true,
+                    code: "typo",
+                    message: t.hintDomainTypo.replace("{suggestion}", suggested),
+                    suggestion: suggested
+                };
+            }
+
+            return { ok: true, code: "ok", message: "", suggestion: "" };
+        }
+
+        function evaluatePasswordPolicy(password = "", context = {}) {
+            const t = translations[currentLang];
+            const hasNoSpace = password.length > 0 && !/\s/.test(password);
+            const hasMinLen = password.length >= 8;
+            const hasUpper = /[A-ZА-ЯЁҮҰҚӨҺІ]/.test(password);
+            const hasLower = /[a-zа-яёүұқөһі]/.test(password);
+            const hasDigit = /\d/.test(password);
+            const hasSpecial = /[!@#$%^&*()_\-+=\[\]{};':"\\|,.<>/?~`]/.test(password);
+
+            const checks = {
+                len: hasNoSpace && hasMinLen,
+                upper: hasUpper,
+                lower: hasLower,
+                digit: hasDigit,
+                special: hasSpecial
+            };
+
+            const passedCount = Object.values(checks).filter(Boolean).length;
+            let score = passedCount * 20;
+            if (password.length >= 12 && passedCount === 5) score = 100;
+
+            let errorMessage = "";
+            if (!password) {
+                errorMessage = t.errFillAll;
+            } else if (/\s/.test(password)) {
+                errorMessage = t.errPassSpace;
+            } else if (!hasMinLen) {
+                errorMessage = t.errPassLen;
+            } else if (!hasUpper) {
+                errorMessage = t.errPassUpper;
+            } else if (!hasLower) {
+                errorMessage = t.errPassLower;
+            } else if (!hasDigit) {
+                errorMessage = t.errPassDigit;
+            } else if (!hasSpecial) {
+                errorMessage = t.errPassSpecial;
+            } else {
+                const lowerPass = password.toLowerCase();
+                if (COMMON_WEAK_PASSWORDS.has(lowerPass)) {
+                    errorMessage = t.errPassWeakCommon;
+                    score = Math.min(score, 40);
+                } else {
+                    const emailLocal = String(context.email || "").split("@")[0].toLowerCase();
+                    const nameParts = normalizeName(context.name || "").split(" ").filter(p => p.length >= 3);
+                    const matchesPersonal =
+                        (emailLocal.length >= 3 && lowerPass.includes(emailLocal)) ||
+                        nameParts.some(part => lowerPass.includes(part));
+
+                    if (matchesPersonal) {
+                        errorMessage = t.errPassSameAsLogin;
+                        score = Math.min(score, 40);
+                    }
+                }
+            }
+
+            let levelText = "—";
+            let levelColor = "var(--border-color)";
+            if (password.length > 0) {
+                if (score <= 40) {
+                    levelText = t.strWeak;
+                    levelColor = "#F87171";
+                } else if (score <= 80) {
+                    levelText = t.strMedium;
+                    levelColor = "#FBBF24";
+                } else {
+                    levelText = t.strStrong;
+                    levelColor = "#34D399";
+                }
+            }
+
+            return {
+                valid: errorMessage === "",
+                errorMessage,
+                checks,
+                score,
+                levelText,
+                levelColor
+            };
+        }
+
+        function renderPasswordMeter(inputId, barId, levelId, context = {}) {
+            const input = document.getElementById(inputId);
+            const bar = document.getElementById(barId);
+            const levelEl = document.getElementById(levelId);
+            if (!input) return evaluatePasswordPolicy("", context);
+
+            const res = evaluatePasswordPolicy(input.value, context);
+            if (bar) {
+                bar.style.width = `${input.value.length === 0 ? 0 : Math.max(15, res.score)}%`;
+                bar.style.backgroundColor = res.levelColor;
+            }
+            if (levelEl) {
+                levelEl.textContent = res.levelText;
+                levelEl.style.color = input.value.length === 0 ? "inherit" : res.levelColor;
+            }
+            return res;
+        }
+
+        function renderRegisterChecklist(policyRes) {
+            const map = [
+                { id: "chkLen", ok: policyRes.checks.len },
+                { id: "chkUpper", ok: policyRes.checks.upper },
+                { id: "chkLower", ok: policyRes.checks.lower },
+                { id: "chkDigit", ok: policyRes.checks.digit },
+                { id: "chkSpecial", ok: policyRes.checks.special }
+            ];
+
+            const passVal = document.getElementById("regPass")?.value || "";
+            map.forEach(({ id, ok }) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const icon = el.querySelector("i");
+                el.classList.remove("ok", "bad");
+                if (ok) {
+                    el.classList.add("ok");
+                    if (icon) icon.className = "fa-solid fa-circle-check";
+                } else {
+                    if (passVal.length > 0) el.classList.add("bad");
+                    if (icon) icon.className = passVal.length > 0 ? "fa-solid fa-circle-xmark" : "fa-regular fa-circle";
+                }
+            });
+        }
+
+        function syncEmailHint(inputId, hintId) {
+            const input = document.getElementById(inputId);
+            const hint = document.getElementById(hintId);
+            if (!input || !hint) return { ok: false, message: "" };
+
+            const raw = input.value;
+            if (!raw.trim()) {
+                hint.className = "field-hint";
+                hint.textContent = "";
+                input.classList.remove("input-invalid", "input-valid");
+                return { ok: false, message: translations[currentLang].errFillAll };
+            }
+
+            const res = validateEmailFormat(raw);
+            if (!res.ok) {
+                hint.className = "field-hint err";
+                hint.textContent = res.message;
+                input.classList.add("input-invalid");
+                input.classList.remove("input-valid");
+                return res;
+            }
+
+            if (res.code === "typo") {
+                hint.className = "field-hint warn";
+                hint.textContent = res.message;
+                input.classList.remove("input-invalid");
+                input.classList.add("input-valid");
+                return res;
+            }
+
+            hint.className = "field-hint";
+            hint.textContent = "";
+            input.classList.remove("input-invalid");
+            input.classList.add("input-valid");
+            return res;
+        }
+
+        function onAuthFieldInput() {
+            const nameVal = document.getElementById("regName")?.value || "";
+            const emailVal = document.getElementById("regEmail")?.value || "";
+            const errEl = document.getElementById("authErrorMsg");
+            if (errEl) errEl.style.display = "none";
+
+            syncEmailHint("regEmail", "regEmailHint");
+
+            if (authMode === "register") {
+                const pol = renderPasswordMeter("regPass", "regPassBar", "regPassLevel", {
+                    name: nameVal,
+                    email: emailVal
+                });
+                renderRegisterChecklist(pol);
+            }
+        }
+
+        function onNewEmailInput() {
+            const statusEl = document.getElementById("credentialsStatus");
+            if (statusEl) {
+                statusEl.textContent = "";
+                statusEl.className = "account-status";
+            }
+            syncEmailHint("newLoginEmail", "newEmailHint");
+        }
+
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const icon = btn ? btn.querySelector("i") : null;
+            if (input.type === "password") {
+                input.type = "text";
+                if (icon) icon.className = "fa-solid fa-eye-slash";
+            } else {
+                input.type = "password";
+                if (icon) icon.className = "fa-solid fa-eye";
+            }
+        }
+
+        function buildInitialUsers() {
+            const stored = JSON.parse(localStorage.getItem("unihub_users") || "null");
+            if (!Array.isArray(stored) || stored.length === 0) {
+                return SEED_USERS.map(u => ({ ...u }));
+            }
+
+            let list = stored
+                .filter(u => normalizeName(u.name) !== "абылай қасымов" && normalizeName(u.name) !== "абылай касымов" && normalizeName(u.name) !== "жансая бактыбаевна")
+                .map(u => ({
+                    name: (u.name || "User").trim(),
+                    email: (u.email || "").trim(),
+                    password: u.password || "UserPass@2026",
+                    role: u.role || "student",
+                    date: u.date || new Date().toISOString().split("T")[0]
+                }));
+
+            SEED_USERS.forEach(seed => {
+                const existsByRoleOrName = list.some(
+                    u => u.role === seed.role || normalizeName(u.name) === normalizeName(seed.name)
+                );
+                if (!existsByRoleOrName) {
+                    list.push({ ...seed });
+                }
+            });
+
+            return list;
+        }
+
+        let currentLang = localStorage.getItem("language") || "kk";
+        if (!translations[currentLang]) currentLang = "kk";
+
+        let authMode = "register";
+        let currentUser = JSON.parse(localStorage.getItem("unihub_current_user")) || null;
+        let usersList = buildInitialUsers();
+        localStorage.setItem("unihub_users", JSON.stringify(usersList));
+
+        let gradesList = JSON.parse(localStorage.getItem("unihub_grades")) || [
+            { student: "Бейбіт", subject: "Веб-бағдарламалау", teacher: "Толыбаева Гүлнар", m1: 90, m2: 85, exam: 92 },
+            { student: "Бейбіт", subject: "Деректер Базасы (MySQL)", teacher: "Толыбаева Гүлнар", m1: 78, m2: 82, exam: 80 }
+        ];
+
+        gradesList = gradesList.map(g => ({
+            ...g,
+            student: (normalizeName(g.student) === "абылай қасымов" || normalizeName(g.student) === "абылай касымов") ? "Бейбіт" : g.student
+        }));
+        localStorage.setItem("unihub_grades", JSON.stringify(gradesList));
+
+        function syncSeoMeta(lang) {
+            const meta = seoMeta[lang] || seoMeta.kk;
+            const titleEl = document.getElementById("pageTitle");
+            const descEl = document.getElementById("metaDescription");
+            if (titleEl) titleEl.textContent = meta.title;
+            if (descEl) descEl.setAttribute("content", meta.desc);
+        }
+
+        function syncAccessibilityLabels() {
+            const t = translations[currentLang];
+            const closeBtn = document.getElementById("closeModalBtn");
+            if (closeBtn) closeBtn.setAttribute("aria-label", t.closeModalLabel);
+
+            const quickLinks = [
+                { id: "quickMatLink", title: t.navMaterials },
+                { id: "quickFoodLink", title: t.navFood },
+                { id: "quickEventsLink", title: t.navEvents }
+            ];
+            quickLinks.forEach(({ id, title }) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.setAttribute("aria-label", title);
+                    el.setAttribute("title", title);
+                }
+            });
+        }
+
+        function syncThemeButton() {
+            const isDark = document.body.classList.contains("dark-mode");
+            const icon = document.getElementById("themeIcon");
+            const label = document.getElementById("themeLabel");
+            const t = translations[currentLang];
+
+            if (icon) {
+                icon.className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+            }
+            if (label) {
+                label.setAttribute("data-i18n", isDark ? "themeDay" : "themeNight");
+                label.textContent = isDark ? t.themeDay : t.themeNight;
+            }
+        }
+
+        function setLanguage(lang) {
+            currentLang = translations[lang] ? lang : "kk";
+            localStorage.setItem("language", currentLang);
+            document.documentElement.lang = currentLang === "kk" ? "kk" : currentLang;
+            syncSeoMeta(currentLang);
+
+            document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.remove("active"));
+            const activeBtn = document.getElementById(`lang${currentLang.toUpperCase()}`);
+            if (activeBtn) activeBtn.classList.add("active");
+
+            const t = translations[currentLang];
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (t[key]) {
+                    el.textContent = t[key];
+                }
+            });
+
+            syncAccessibilityLabels();
+            syncThemeButton();
+            applyAuthModalModeTexts();
+            updateUIAfterAuth();
+        }
+
+        function applyAuthModalModeTexts() {
+            const t = translations[currentLang];
+            const nameGroup = document.getElementById("nameFieldGroup");
+            const nameInput = document.getElementById("regName");
+            const titleEl = document.getElementById("modalTitle");
+            const subEl = document.getElementById("modalSubText");
+            const submitBtn = document.getElementById("authSubmitBtn");
+            const tabReg = document.getElementById("tabRegister");
+            const tabLog = document.getElementById("tabLogin");
+            const regSecBox = document.getElementById("regSecurityBox");
+
+            if (tabReg) tabReg.classList.toggle("active", authMode === "register");
+            if (tabLog) tabLog.classList.toggle("active", authMode === "login");
+
+            if (nameGroup) nameGroup.style.display = "block";
+            if (nameInput) nameInput.required = true;
+
+            if (authMode === "register") {
+                if (titleEl) titleEl.textContent = t.modalTitle;
+                if (subEl) subEl.textContent = t.modalSub;
+                if (submitBtn) submitBtn.innerHTML = `<i class="fa-solid fa-user-plus" aria-hidden="true"></i> <span>${escapeHTML(t.btnSubmitReg)}</span>`;
+                if (regSecBox) regSecBox.style.display = "block";
+                onAuthFieldInput();
+            } else {
+                if (titleEl) titleEl.textContent = t.modalLoginTitle;
+                if (subEl) subEl.textContent = t.modalLoginSub;
+                if (submitBtn) submitBtn.innerHTML = `<i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> <span>${escapeHTML(t.btnSubmitLogin)}</span>`;
+                if (regSecBox) regSecBox.style.display = "none";
+                syncEmailHint("regEmail", "regEmailHint");
+            }
+        }
+
+        function switchAuthMode(mode) {
+            authMode = mode === "login" ? "login" : "register";
+            const err = document.getElementById("authErrorMsg");
+            if (err) err.style.display = "none";
+            applyAuthModalModeTexts();
+        }
+
+        function openAuthModal(mode = "register") {
+            authMode = mode === "login" ? "login" : "register";
+            const err = document.getElementById("authErrorMsg");
+            if (err) err.style.display = "none";
+            applyAuthModalModeTexts();
+            document.getElementById("authModal").classList.add("active");
+        }
+
+        function closeAuthModal() {
+            document.getElementById("authModal").classList.remove("active");
+        }
+
+        document.getElementById("authModal").addEventListener("click", (e) => {
+            if (e.target.id === "authModal") closeAuthModal();
+        });
+
+        function showAuthError(msg) {
+            const errEl = document.getElementById("authErrorMsg");
+            if (!errEl) return;
+            errEl.textContent = msg;
+            errEl.style.display = "block";
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const t = translations[currentLang];
+            const nameInput = document.getElementById("regName");
+            const emailInput = document.getElementById("regEmail");
+            const roleInput = document.getElementById("regRole");
+            const passInput = document.getElementById("regPass");
+
+            const name = nameInput ? nameInput.value.trim() : "";
+            const emailRaw = emailInput ? emailInput.value : "";
+            const email = emailRaw.trim();
+            const selectedRole = roleInput ? roleInput.value : "student";
+            const pass = passInput ? passInput.value : "";
+
+            if (!name || !email || !pass) {
+                showAuthError(t.errFillAll);
+                return;
+            }
+
+            if (normalizeName(name).length < 2) {
+                showAuthError(t.errNameShort);
+                return;
+            }
+
+            const emailCheck = validateEmailFormat(emailRaw);
+            if (!emailCheck.ok) {
+                syncEmailHint("regEmail", "regEmailHint");
+                showAuthError(emailCheck.message);
+                return;
+            }
+
+            const adminRecord = usersList.find(u => u.role === "admin") || { ...SEED_USERS[0] };
+            const isAdminEmail = email.toLowerCase() === adminRecord.email.toLowerCase();
+            const isAdminName = normalizeName(name) === normalizeName(adminRecord.name) || isValidAdminName(name);
+
+            if (isAdminEmail || isAdminName) {
+                if (isAdminEmail && isAdminName && pass === adminRecord.password) {
+                    failedLoginAttempts = { count: 0, lockUntil: 0 };
+                    currentUser = {
+                        name: adminRecord.name,
+                        email: adminRecord.email,
+                        role: "admin",
+                        date: adminRecord.date
+                    };
+                    localStorage.setItem("unihub_current_user", JSON.stringify(currentUser));
+                    document.getElementById("authForm").reset();
+                    onAuthFieldInput();
+                    closeAuthModal();
+                    updateUIAfterAuth();
+                    showSyncToast();
+                } else {
+                    showAuthError(t.errAdminReserved);
+                }
+                return;
+            }
+
+            const existingUser = usersList.find(u => u.email.toLowerCase() === email.toLowerCase());
+
+            if (authMode === "register") {
+                if (existingUser) {
+                    showAuthError(t.errAlreadyRegistered);
+                    return;
+                }
+
+                const policy = evaluatePasswordPolicy(pass, { name, email });
+                renderRegisterChecklist(policy);
+                renderPasswordMeter("regPass", "regPassBar", "regPassLevel", { name, email });
+                if (!policy.valid) {
+                    showAuthError(policy.errorMessage);
+                    return;
+                }
+
+                const newUser = {
+                    name,
+                    email,
+                    password: pass,
+                    role: selectedRole === "teacher" ? "teacher" : "student",
+                    date: new Date().toISOString().split("T")[0]
+                };
+
+                usersList.push(newUser);
+                localStorage.setItem("unihub_users", JSON.stringify(usersList));
+
+                currentUser = {
+                    name: newUser.name,
+                    email: newUser.email,
+                    role: newUser.role,
+                    date: newUser.date
+                };
+                localStorage.setItem("unihub_current_user", JSON.stringify(currentUser));
+
+                document.getElementById("authForm").reset();
+                onAuthFieldInput();
+                closeAuthModal();
+                updateUIAfterAuth();
+                showSyncToast();
+                return;
+            }
+
+            const now = Date.now();
+            if (failedLoginAttempts.lockUntil > now) {
+                const secLeft = Math.ceil((failedLoginAttempts.lockUntil - now) / 1000);
+                showAuthError(t.errTooManyAttempts.replace("{sec}", secLeft));
+                return;
+            }
+
+            if (!existingUser) {
+                showAuthError(t.errAccountNotFound);
+                return;
+            }
+
+            if (normalizeName(existingUser.name) !== normalizeName(name)) {
+                showAuthError(t.errNameMismatch);
+                return;
+            }
+
+            if (existingUser.password !== pass) {
+                failedLoginAttempts.count += 1;
+                if (failedLoginAttempts.count >= 4) {
+                    failedLoginAttempts.lockUntil = Date.now() + 15000;
+                    failedLoginAttempts.count = 0;
+                    showAuthError(t.errTooManyAttempts.replace("{sec}", 15));
+                } else {
+                    showAuthError(t.errWrongPassword);
+                }
+                return;
+            }
+
+            if (existingUser.role !== selectedRole) {
+                const actualRoleName = getRoleLabel(existingUser.role);
+                showAuthError(t.errRoleMismatch.replace("{actualRole}", actualRoleName));
+                return;
+            }
+
+            failedLoginAttempts = { count: 0, lockUntil: 0 };
+            currentUser = {
+                name: existingUser.name,
+                email: existingUser.email,
+                role: existingUser.role,
+                date: existingUser.date
+            };
+            localStorage.setItem("unihub_current_user", JSON.stringify(currentUser));
+
+            document.getElementById("authForm").reset();
+            onAuthFieldInput();
+            closeAuthModal();
+            updateUIAfterAuth();
+            showSyncToast();
+        }
+
+        function handleUpdateCredentials(e) {
+            e.preventDefault();
+            const t = translations[currentLang];
+            const statusEl = document.getElementById("credentialsStatus");
+            const newEmailEl = document.getElementById("newLoginEmail");
+            const newPassEl = document.getElementById("newPasswordInput");
+
+            if (!currentUser || !newEmailEl || !newPassEl) return;
+
+            const rawEmail = newEmailEl.value;
+            const updatedEmail = rawEmail.trim();
+            const updatedPass = newPassEl.value;
+
+            const emailCheck = validateEmailFormat(rawEmail);
+            syncEmailHint("newLoginEmail", "newEmailHint");
+            if (!emailCheck.ok) {
+                if (statusEl) {
+                    statusEl.textContent = emailCheck.message;
+                    statusEl.className = "account-status error";
+                }
+                return;
+            }
+
+            const policy = evaluatePasswordPolicy(updatedPass, {
+                name: currentUser.name,
+                email: updatedEmail
+            });
+            renderPasswordMeter("newPasswordInput", "newPassBar", "newPassLevel", {
+                name: currentUser.name,
+                email: updatedEmail
+            });
+
+            if (!policy.valid) {
+                if (statusEl) {
+                    statusEl.textContent = policy.errorMessage;
+                    statusEl.className = "account-status error";
+                }
+                return;
+            }
+
+            const duplicate = usersList.find(
+                u => u.email.toLowerCase() === updatedEmail.toLowerCase() &&
+                     u.email.toLowerCase() !== currentUser.email.toLowerCase()
+            );
+
+            if (duplicate) {
+                if (statusEl) {
+                    statusEl.textContent = t.errCredDuplicate;
+                    statusEl.className = "account-status error";
+                }
+                return;
+            }
+
+            const idx = usersList.findIndex(u => u.email.toLowerCase() === currentUser.email.toLowerCase());
+            if (idx !== -1) {
+                usersList[idx].email = updatedEmail;
+                usersList[idx].password = updatedPass;
+            } else {
+                usersList.push({
+                    name: currentUser.name,
+                    email: updatedEmail,
+                    password: updatedPass,
+                    role: currentUser.role,
+                    date: currentUser.date || new Date().toISOString().split("T")[0]
+                });
+            }
+
+            localStorage.setItem("unihub_users", JSON.stringify(usersList));
+            currentUser = {
+                ...currentUser,
+                email: updatedEmail
+            };
+            localStorage.setItem("unihub_current_user", JSON.stringify(currentUser));
+            localStorage.setItem("unihub_last_cred_change", JSON.stringify({
+                name: currentUser.name,
+                role: currentUser.role,
+                newEmail: updatedEmail,
+                ts: Date.now()
+            }));
+
+            newPassEl.value = "";
+            renderPasswordMeter("newPasswordInput", "newPassBar", "newPassLevel");
+            if (statusEl) {
+                statusEl.textContent = t.msgCredUpdated;
+                statusEl.className = "account-status success";
+            }
+
+            updateUIAfterAuth();
+            showSyncToast(t.msgCredUpdated);
+        }
+
+        function handleLogout() {
+            localStorage.removeItem("unihub_current_user");
+            currentUser = null;
+            updateUIAfterAuth();
+            showSyncToast();
+        }
+
+        function checkAuthGuard(e) {
+            const latestUser = JSON.parse(localStorage.getItem("unihub_current_user")) || currentUser;
+            if (!latestUser) {
+                e.preventDefault();
+                openAuthModal("register");
+                showAuthError(translations[currentLang].alertGuard);
+            }
+        }
+
+        function showSyncToast(customMessage) {
+            const toast = document.getElementById("syncToast");
+            const textEl = document.getElementById("syncToastText");
+            if (!toast) return;
+            if (textEl) {
+                textEl.textContent = customMessage || translations[currentLang].syncText;
+            }
+            toast.classList.add("show");
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+        }
+
+        function getRoleLabel(role) {
+            const t = translations[currentLang];
+            if (role === "teacher") return t.roleTeacher;
+            if (role === "admin") return t.roleAdmin;
+            return t.roleStudent;
+        }
+
+        function syncAccountSettingsBox() {
+            const card = document.getElementById("accountSettingsCard");
+            const preview = document.getElementById("currentLoginPreview");
+            const emailInput = document.getElementById("newLoginEmail");
+            const t = translations[currentLang];
+
+            if (!card) return;
+            if (!currentUser) {
+                card.style.display = "none";
+                return;
+            }
+
+            card.style.display = "block";
+            if (preview) {
+                preview.textContent = `${t.currentLoginLabel} ${currentUser.email}`;
+            }
+            if (emailInput && document.activeElement !== emailInput) {
+                emailInput.value = currentUser.email;
+            }
+            renderPasswordMeter("newPasswordInput", "newPassBar", "newPassLevel");
+        }
+
+        function renderAdminCredNotice() {
+            const banner = document.getElementById("adminCredAlert");
+            if (!banner) return;
+            const raw = localStorage.getItem("unihub_last_cred_change");
+            if (!raw) {
+                banner.style.display = "none";
+                return;
+            }
+            try {
+                const info = JSON.parse(raw);
+                if (!info || !info.newEmail) {
+                    banner.style.display = "none";
+                    return;
+                }
+                const t = translations[currentLang];
+                const roleName = getRoleLabel(info.role);
+                banner.innerHTML = `<i class="fa-solid fa-bell" style="color: #8E87FF; margin-right: 6px;" aria-hidden="true"></i> ${escapeHTML(
+                    t.adminCredChangeNotice
+                        .replace("{name}", info.name || "")
+                        .replace("{role}", roleName)
+                        .replace("{newEmail}", info.newEmail)
+                )}`;
+                banner.style.display = "block";
+            } catch (_) {
+                banner.style.display = "none";
+            }
+        }
+
+        function updateUIAfterAuth() {
+            const t = translations[currentLang];
+            const guestHero = document.getElementById("guestHero");
+            const authHero = document.getElementById("authHero");
+            const authHeaderControl = document.getElementById("authHeaderControl");
+            const adminView = document.getElementById("adminView");
+            const teacherView = document.getElementById("teacherView");
+            const studentView = document.getElementById("studentView");
+
+            if (adminView) adminView.style.display = "none";
+            if (teacherView) teacherView.style.display = "none";
+            if (studentView) studentView.style.display = "none";
+
+            syncAccountSettingsBox();
+
+            if (currentUser) {
+                if (guestHero) guestHero.style.display = "none";
+                if (authHero) authHero.style.display = "block";
+
+                const welcomeTitle = document.getElementById("welcomeTitle");
+                if (welcomeTitle) {
+                    welcomeTitle.textContent = t.welcomeTemplate.replace("{name}", currentUser.name);
+                }
+
+                const roleBadge = document.getElementById("activeRoleBadge");
+                if (roleBadge) {
+                    const badgeClass =
+                        currentUser.role === "teacher" ? "badge-teacher" :
+                        currentUser.role === "admin" ? "badge-admin" : "badge-student";
+                    roleBadge.innerHTML = `<span class="role-badge ${badgeClass}">${escapeHTML(getRoleLabel(currentUser.role))}</span>`;
+                }
+
+                if (authHeaderControl) {
+                    authHeaderControl.innerHTML = `
+                        <button onclick="handleLogout()" class="btn btn-secondary" style="padding: 8px 14px;" type="button">
+                            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> ${escapeHTML(t.logoutBtn)}
+                        </button>`;
+                }
+
+                if (currentUser.role === "admin") {
+                    if (adminView) adminView.style.display = "block";
+                    renderAdminCredNotice();
+                    renderAdminTable();
+                } else if (currentUser.role === "teacher") {
+                    if (teacherView) teacherView.style.display = "block";
+                    renderTeacherTable();
+                } else {
+                    if (studentView) studentView.style.display = "block";
+                    renderStudentTable();
+                    renderScheduleTable();
+                }
+            } else {
+                if (guestHero) guestHero.style.display = "block";
+                if (authHero) authHero.style.display = "none";
+                if (authHeaderControl) {
+                    authHeaderControl.innerHTML = `
+                        <button onclick="openAuthModal('register')" class="btn btn-primary" style="padding: 8px 16px;" type="button">
+                            <i class="fa-solid fa-user" aria-hidden="true"></i> ${escapeHTML(t.signInShort)}
+                        </button>`;
+                }
+            }
+        }
+
+        function renderAdminTable() {
+            const tbody = document.getElementById("adminUsersTable");
+            const statTotal = document.getElementById("statTotalUsers");
+            const statStudents = document.getElementById("statTotalStudents");
+            const statTeachers = document.getElementById("statTotalTeachers");
+            const statAdmins = document.getElementById("statTotalAdmins");
+            const t = translations[currentLang];
+
+            if (!tbody) return;
+            tbody.innerHTML = "";
+
+            let sCount = 0, tCount = 0, aCount = 0;
+
+            usersList.forEach((u, index) => {
+                if (u.role === "student") sCount++;
+                else if (u.role === "teacher") tCount++;
+                else if (u.role === "admin") aCount++;
+
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td><strong>${escapeHTML(u.name)}</strong></td>
+                    <td>
+                        <input type="email" id="adminUserEmail_${index}" value="${escapeHTML(u.email)}" style="min-width: 190px; padding: 7px 10px; font-size: 13px; border-radius: 8px;">
+                    </td>
+                    <td>
+                        <input type="text" id="adminUserPass_${index}" value="${escapeHTML(u.password)}" style="min-width: 145px; padding: 7px 10px; font-size: 13px; border-radius: 8px;">
+                    </td>
+                    <td>
+                        <select onchange="changeUserRole(${index}, this.value)" style="padding: 7px 10px; font-size: 13px; border-radius: 8px;">
+                            <option value="student" ${u.role === "student" ? "selected" : ""}>${escapeHTML(t.roleStudent)}</option>
+                            <option value="teacher" ${u.role === "teacher" ? "selected" : ""}>${escapeHTML(t.roleTeacher)}</option>
+                            <option value="admin" ${u.role === "admin" ? "selected" : ""}>${escapeHTML(t.roleAdmin)}</option>
+                        </select>
+                    </td>
+                    <td>${escapeHTML(u.date)}</td>
+                    <td style="white-space: nowrap; display: flex; gap: 6px; align-items: center;">
+                        <button onclick="adminSaveUserCredentials(${index})" class="btn btn-primary" style="padding: 6px 11px; font-size: 12px;" type="button">
+                            <i class="fa-solid fa-check" aria-hidden="true"></i> ${escapeHTML(t.adminUpdateBtn)}
+                        </button>
+                        <button onclick="deleteUser(${index})" class="btn btn-secondary" style="padding: 6px 11px; font-size: 12px; color: #F87171;" type="button">
+                            <i class="fa-solid fa-trash" aria-hidden="true"></i> ${escapeHTML(t.deleteBtn)}
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            if (statTotal) statTotal.textContent = usersList.length;
+            if (statStudents) statStudents.textContent = sCount;
+            if (statTeachers) statTeachers.textContent = tCount;
+            if (statAdmins) statAdmins.textContent = aCount;
+        }
+
+        function adminSaveUserCredentials(index) {
+            const t = translations[currentLang];
+            const statusEl = document.getElementById("adminManageStatus");
+            const emailInput = document.getElementById(`adminUserEmail_${index}`);
+            const passInput = document.getElementById(`adminUserPass_${index}`);
+
+            if (!usersList[index] || !emailInput || !passInput) return;
+
+            const targetUser = usersList[index];
+            const rawEmail = emailInput.value;
+            const updatedEmail = rawEmail.trim();
+            const updatedPass = passInput.value;
+
+            const emailCheck = validateEmailFormat(rawEmail);
+            if (!emailCheck.ok) {
+                if (statusEl) {
+                    statusEl.textContent = emailCheck.message;
+                    statusEl.className = "account-status error";
+                }
+                return;
+            }
+
+            if (targetUser.role !== "admin") {
+                const policy = evaluatePasswordPolicy(updatedPass, {
+                    name: targetUser.name,
+                    email: updatedEmail
+                });
+                if (!policy.valid) {
+                    if (statusEl) {
+                        statusEl.textContent = policy.errorMessage;
+                        statusEl.className = "account-status error";
+                    }
+                    return;
+                }
+            } else if (/\s/.test(updatedPass) || updatedPass.length < 4) {
+                if (statusEl) {
+                    statusEl.textContent = t.errPassLen;
+                    statusEl.className = "account-status error";
+                }
+                return;
+            }
+
+            const duplicate = usersList.find(
+                (u, i) => i !== index && u.email.toLowerCase() === updatedEmail.toLowerCase()
+            );
+
+            if (duplicate) {
+                if (statusEl) {
+                    statusEl.textContent = t.errCredDuplicate;
+                    statusEl.className = "account-status error";
+                }
+                return;
+            }
+
+            targetUser.email = updatedEmail;
+            targetUser.password = updatedPass;
+
+            localStorage.setItem("unihub_users", JSON.stringify(usersList));
+            localStorage.setItem("unihub_last_cred_change", JSON.stringify({
+                name: targetUser.name,
+                role: targetUser.role,
+                newEmail: updatedEmail,
+                ts: Date.now()
+            }));
+
+            if (currentUser && normalizeName(currentUser.name) === normalizeName(targetUser.name)) {
+                currentUser = {
+                    ...currentUser,
+                    email: updatedEmail
+                };
+                localStorage.setItem("unihub_current_user", JSON.stringify(currentUser));
+                syncAccountSettingsBox();
+            }
+
+            if (statusEl) {
+                statusEl.textContent = t.adminUserUpdated.replace("{name}", targetUser.name);
+                statusEl.className = "account-status success";
+            }
+
+            renderAdminCredNotice();
+            renderAdminTable();
+            showSyncToast(t.adminUserUpdated.replace("{name}", targetUser.name));
+        }
+
+        function changeUserRole(index, newRole) {
+            if (!usersList[index]) return;
+            usersList[index].role = newRole;
+            localStorage.setItem("unihub_users", JSON.stringify(usersList));
+
+            if (currentUser && currentUser.email.toLowerCase() === usersList[index].email.toLowerCase()) {
+                currentUser.role = newRole;
+                localStorage.setItem("unihub_current_user", JSON.stringify(currentUser));
+            }
+            updateUIAfterAuth();
+            showSyncToast();
+        }
+
+        function deleteUser(index) {
+            if (!usersList[index]) return;
+            const removed = usersList[index];
+            usersList.splice(index, 1);
+            localStorage.setItem("unihub_users", JSON.stringify(usersList));
+
+            if (currentUser && currentUser.email.toLowerCase() === removed.email.toLowerCase()) {
+                handleLogout();
+                return;
+            }
+            renderAdminTable();
+            showSyncToast();
+        }
+
+        function renderTeacherTable() {
+            const tbody = document.getElementById("teacherGradesTable");
+            const t = translations[currentLang];
+            if (!tbody) return;
+            tbody.innerHTML = "";
+
+            gradesList.forEach((g, index) => {
+                const total = Math.round((g.m1 + g.m2 + g.exam) / 3);
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td><strong>${escapeHTML(g.student)}</strong></td>
+                    <td>${escapeHTML(g.subject)}</td>
+                    <td><input type="number" id="m1_${index}" value="${g.m1}" style="width:76px; padding:6px;" min="0" max="100"></td>
+                    <td><input type="number" id="m2_${index}" value="${g.m2}" style="width:76px; padding:6px;" min="0" max="100"></td>
+                    <td><input type="number" id="exam_${index}" value="${g.exam}" style="width:76px; padding:6px;" min="0" max="100"></td>
+                    <td><strong>${total} (%)</strong></td>
+                    <td>
+                        <button onclick="saveGrade(${index})" class="btn btn-primary" style="padding: 6px 12px; font-size: 12px;" type="button">
+                            ${escapeHTML(t.saveBtn)}
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function saveGrade(index) {
+            if (!gradesList[index]) return;
+            gradesList[index].m1 = clampScore(document.getElementById(`m1_${index}`).value);
+            gradesList[index].m2 = clampScore(document.getElementById(`m2_${index}`).value);
+            gradesList[index].exam = clampScore(document.getElementById(`exam_${index}`).value);
+
+            localStorage.setItem("unihub_grades", JSON.stringify(gradesList));
+            renderTeacherTable();
+            showSyncToast();
+        }
+
+        function renderStudentTable() {
+            const tbody = document.getElementById("studentGradesTable");
+            const gpaDisplay = document.getElementById("studentGpaDisplay");
+            if (!tbody) return;
+            tbody.innerHTML = "";
+
+            let totalPoints = 0;
+            gradesList.forEach(g => {
+                const avg = (g.m1 + g.m2 + g.exam) / 3;
+                let letter = "A";
+                let gpaVal = 4.0;
+                if (avg < 50) { letter = "F"; gpaVal = 0.0; }
+                else if (avg < 70) { letter = "C"; gpaVal = 2.0; }
+                else if (avg < 85) { letter = "B"; gpaVal = 3.0; }
+
+                totalPoints += gpaVal;
+
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td><strong>${escapeHTML(g.subject)}</strong></td>
+                    <td>${escapeHTML(g.teacher)}</td>
+                    <td>${g.m1}</td>
+                    <td>${g.m2}</td>
+                    <td>${g.exam}</td>
+                    <td><span style="font-weight:bold; color:#8E87FF;">${letter}</span></td>
+                    <td><strong>${gpaVal.toFixed(2)}</strong></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            if (gpaDisplay && gradesList.length > 0) {
+                gpaDisplay.textContent = (totalPoints / gradesList.length).toFixed(2);
+            }
+        }
+
+        function renderScheduleTable() {
+            const tbody = document.getElementById("scheduleTableBody");
+            const t = translations[currentLang];
+            if (!tbody) return;
+            tbody.innerHTML = "";
+
+            const days = ["mon", "tue", "wed", "thu", "fri"];
+            scheduleData.forEach(row => {
+                const cells = days.map(day => {
+                    const item = row[day];
+                    if (!item) return "<td>—</td>";
+                    const prefix = item.type === "lab" ? t.labPrefix : t.roomPrefix;
+                    return `
+                        <td>
+                            <span style="color: #8E87FF; font-weight:700;">${escapeHTML(item[currentLang] || item.kk)}</span><br>
+                            <small style="opacity:0.75;">${escapeHTML(prefix)} ${escapeHTML(item.loc)}</small>
+                        </td>`;
+                }).join("");
+
+                const tr = document.createElement("tr");
+                tr.innerHTML = `<td><strong>${escapeHTML(row.time)}</strong></td>${cells}`;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function refreshFromStorage() {
+            const latestUsers = JSON.parse(localStorage.getItem("unihub_users") || "[]");
+            const latestGrades = JSON.parse(localStorage.getItem("unihub_grades") || "[]");
+            const latestCurrent = JSON.parse(localStorage.getItem("unihub_current_user") || "null");
+
+            if (Array.isArray(latestUsers) && latestUsers.length > 0) {
+                usersList = latestUsers;
+            }
+            if (Array.isArray(latestGrades)) {
+                gradesList = latestGrades;
+            }
+            currentUser = latestCurrent;
+
+            if (currentUser && currentUser.role === "admin") {
+                renderAdminCredNotice();
+                renderAdminTable();
+            } else {
+                updateUIAfterAuth();
+            }
+        }
+
+        window.addEventListener("storage", (e) => {
+            if (e.key === "unihub_users" || e.key === "unihub_last_cred_change" || e.key === "unihub_current_user" || e.key === "unihub_grades") {
+                refreshFromStorage();
+            }
+        });
+
+        setInterval(() => {
+            if (currentUser && currentUser.role === "admin") {
+                const rawUsers = localStorage.getItem("unihub_users");
+                if (rawUsers && rawUsers !== JSON.stringify(usersList)) {
+                    refreshFromStorage();
+                } else {
+                    renderAdminCredNotice();
+                }
+            }
+        }, 1000);
+
+        const themeToggle = document.getElementById("themeToggle");
+        if (themeToggle) {
+            themeToggle.addEventListener("click", () => {
+                document.body.classList.toggle("dark-mode");
+                const isDark = document.body.classList.contains("dark-mode");
+                localStorage.setItem("theme", isDark ? "dark" : "light");
+                syncThemeButton();
+            });
+        }
+
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark-mode");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            setLanguage(currentLang);
+        });
+    </script>
+</body>
+</html>
